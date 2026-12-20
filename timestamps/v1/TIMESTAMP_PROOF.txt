@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 05:33:15 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 6fb128aa6d3d0e3eb891d64afcd80c12eb6bf2f61a1f246bffdedc13c8cbcebe
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 05:33:09 UTC (signed by DigiCert, serial 0x32882497013F6AD5A39AACE30DC24637; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 05:33 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980885 at 2026-12-20 05:50:32 UTC (block hash 00000000000000000001d4298d9dcc55f2a841500545e95cc34e14696734541e; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -23,8 +23,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 6fb128aa6d3d0e3eb891d64afcd80c12eb6bf2f61a1f246bffdedc13c8cbcebe) at 2026-12-20 05:33:09 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): hard_sphere_landau_lifshitz_fluctuations_v1.pdf.tsr certifies hard_sphere_landau_lifshitz_fluctuations_v1.pdf (SHA-256 1637e5672674f179ea16c7f3d165712eecd98f367873d155f87e1fbcf99aa281) at 2026-12-20 05:33:09 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6fb128aa6d3d0e3eb891d64afcd80c12eb6bf2f61a1f246bffdedc13c8cbcebe) — Pending Bitcoin confirmation — submitted 2026-12-20 05:33 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): hard_sphere_landau_lifshitz_fluctuations_v1.pdf.ots certifies hard_sphere_landau_lifshitz_fluctuations_v1.pdf (SHA-256 1637e5672674f179ea16c7f3d165712eecd98f367873d155f87e1fbcf99aa281) — Pending Bitcoin confirmation — submitted 2026-12-20 05:33 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6fb128aa6d3d0e3eb891d64afcd80c12eb6bf2f61a1f246bffdedc13c8cbcebe) — Confirmed in Bitcoin block #980885 at 2026-12-20 05:50:32 UTC (block 00000000000000000001d4298d9dcc55f2a841500545e95cc34e14696734541e).
+- OpenTimestamps (.ots): hard_sphere_landau_lifshitz_fluctuations_v1.pdf.ots certifies hard_sphere_landau_lifshitz_fluctuations_v1.pdf (SHA-256 1637e5672674f179ea16c7f3d165712eecd98f367873d155f87e1fbcf99aa281) — Confirmed in Bitcoin block #980885 at 2026-12-20 05:50:32 UTC (block 00000000000000000001d4298d9dcc55f2a841500545e95cc34e14696734541e).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
