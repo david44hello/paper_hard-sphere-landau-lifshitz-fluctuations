@@ -81,15 +81,16 @@ tests---including the inverse fourth power $|k|^{-4}$ and angular dependence
 vanishing for wave vectors parallel to the gradient---together with a growing
 Gaussian limit whose variance scales as $\sqrt{t}$ for tests of nonzero
 integral. No simultaneous particle-to-fluid rate, imposed heat bath, or global
-fluid smoothness is claimed.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+fluid smoothness is claimed. Key deductions and supporting results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
+\footnotetext[1]{\fontsize{7.5}{8.6}\selectfont Public chronology (all times UTC; \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20} --- v1 (GitHub, tag \texttt{v1}): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v1}
+\item \textbf{2026-12-20, 05:32 UTC} --- v1 (GitHub, tag \texttt{v1}): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v1}
 \item \textbf{2026-12-20, 05:42 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25439912}{doi:10.5281/zenodo.25439912} --- latest version at \href{https://doi.org/10.5281/zenodo.25439911}{doi:10.5281/zenodo.25439911}
+\item \textbf{2026-12-20} --- v2 (Zenodo / DataCite DOI \& GitHub, Lean 4 formalization added; mathematics unchanged): Registered \href{https://doi.org/10.5281/zenodo.25450961}{doi:10.5281/zenodo.25450961}; full PDF, \LaTeX{} source, and Lean 4 formalization at \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v2} (added citation and scope comparison to Kang~\cite{Kang})
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\footnotetext[2]{\fontsize{7.5}{8.6}\selectfont We verify key deductions linking hard-sphere collisions to Landau--Lifshitz fluid noise and giant temperature fluctuations in Lean~4. Microscopic gas dynamics and PDE inputs enter as explicit assumptions (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v2/lean}). Details: 12 conditional deductions from six explicit interface structures represent all nine numbered results (Theorems~2.1, 4.1, 6.1, and~7.1, Lemmas~2.2, 3.1, and~6.2, Proposition~5.1, and Corollary~7.2; concrete gas dynamics, the September~23, 2026 whole-space OpenAI inputs, discrepancy and cutoff/chord bounds, operator compactness and Fredholm inversion, smooth background and energy closure, tightness, and response-integral limits remain explicit inputs, including steps of this paper), alongside 19 unconditional Lean proofs (including the two Remark~2.3 Deng--Hani--Ma arithmetic adjustments, affine time-shift invariance, elastic collision invariants, Gaussian moments, equilibrium intensities, Hermite summability, arbitrary-coupling lower-bound deduction from marginal increment bounds and a coupling inequality, and exact bulk spectral integrals including equal diffusivity and viscosity) and 1 abstract non-vacuity example for the six interface structures (logical consistency only, not physical realization).}
+\footnotetext[3]{\fontsize{7.5}{8.6}\selectfont Polished version of paper forthcoming.}
 
 \section{Introduction}
 A gas initially sampled from a nonuniform state evolves by free flights and elastic
@@ -111,9 +112,21 @@ finite-dimensional central limit theorem of \cite{O}. We use its estimates for
 marked histories and for the probability of a change in the microscopic dynamics
 (see Remark~\ref{kin:dhm-rem} for how the revised bounds in version~4 of \cite{DHM}
 preserve the discrepancy exponent used here).
-Our kinetic contribution is process convergence over the same lifespan.
-Our fluid result treats the fluctuation equations along nonlinear, spatially
-inhomogeneous, and time-dependent flows.
+At posting time, we became aware of Kang \cite{Kang}. In spite of our overlap
+on finite-test kinetic path convergence over a regular Boltzmann lifespan, our
+three main advances remain distinct: we upgrade kinetic process convergence
+beyond fixed finite lists in $C_c^\infty(\R^6)$ (left open in \cite[\S9]{Kang})
+to a Hilbert space $\mathcal H$ of distributions jointly with the mass, momentum,
+and energy densities and smooth tests of quadratic velocity growth; we derive
+Landau--Lifshitz fluctuating hydrodynamics along smooth nonlinear, spatially
+inhomogeneous, and time-dependent Navier--Stokes--Fourier flows with the sharp
+$\kap\sqrt{\log(1/\kap)}$ kinetic-to-fluid path error rate; and we establish
+the transient and stationary giant nonequilibrium temperature fluctuation laws.
+Specifically, building on \cite{O}, Kang \cite[Theorem~1.2 and \S4]{Kang}
+proved Skorokhod $J_1$ path convergence and $C$-tightness for every fixed finite
+list of compactly supported smooth tests in $C_c^\infty(\R^6)$, introducing a
+collective time translation of connected collision histories to localize
+redundant contacts.
 
 \paragraph{Results.}
 \begin{itemize}[leftmargin=*]
@@ -121,7 +134,8 @@ inhomogeneous, and time-dependent flows.
 with velocity moments. A bound on the concentration in time of connected collision
 histories controls the oscillations between observations. At a recollision, instead of
 looking for a free time variable at that vertex, we integrate along straight lines
-in the space of all merger coordinates.
+in the space of all merger coordinates, implementing the collective time translation
+of \cite[\S4]{Kang} with polynomial velocity weights.
 \item Theorem~\ref{bg:thm}, Proposition~\ref{vol:prop}, and Theorem~\ref{flu:main} give the fluid limit and a sharp rate for its
 last step. Start with the finite cloud \eqref{vol:law} and observe at physical time
 $t/\kap$ the centered sums, normalized there, against
@@ -211,9 +225,18 @@ by \cite[(2.23)]{O}.
 \end{theorem}
 
 The finite-dimensional theorem in \cite{O} is for compactly supported
-smooth phase-space tests. The main additional estimate needed here
-bounds the time concentration of contacts. A repeated contact can be
-fixed by earlier contacts and have no time variable of its own.
+smooth phase-space tests. For every fixed finite vector of tests in
+$C_c^\infty(\R^6)$, Skorokhod $J_1$ convergence and $C$-tightness over
+$[0,T]$ were proved earlier by Kang \cite[Theorem~1.2]{Kang}, who
+introduced the collective time-translation shear \cite[\S4]{Kang} to
+bound contact windows including redundant recollisions (leaving
+distribution-valued path limits beyond fixed finite test vectors open;
+see \cite[\S9]{Kang}). Lemma~\ref{kin:mark} below carries this
+time-concentration bound to polynomial velocity weights
+$W_d=\prod_{j=1}^r(1+V_j)^d$ so that Theorem~\ref{kin:main} yields joint
+convergence in the distribution Hilbert space $\mathcal H$ together with
+the hydrodynamic velocity moments and the unbounded quadratic-growth
+tests \eqref{kin:tests}.
 
 \subsection{A collision in a short interval}
 
@@ -312,7 +335,9 @@ $C^m e^{-c E_0}$ independent of all relative positions, for $m$ birth
 lines. Write $a_i$ for the number of mergers in slab $i$. The remaining
 coordinates lie in a convex product $\mathcal D$ of ordered time
 simplexes of lengths $\tau$ and dimensions $a_i$, and $p$ balls for
-the initial links. Consider the constant direction $b_*$ given by
+the initial links. Following Kang's collective time-translation shear
+\cite[\S4, Lemma~4.1 and (4.6)]{Kang} (adapted here with the polynomial
+velocity weights $W_d$), consider the constant direction $b_*$ given by
 \begin{equation}\label{kin:shift}
  t_\ell\longmapsto t_\ell+s\quad\text{at every merger},\qquad
  y_{jk}\longmapsto y_{jk}-s(v_j^0-v_k^0)
@@ -1558,6 +1583,11 @@ Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic t
 \bibitem{GT}
 I. Gallagher and I. Tristani. On the convergence of smooth solutions from Boltzmann to Navier--Stokes.
 \href{https://arxiv.org/abs/1903.02214}{arXiv:1903.02214}
+\bibitem{Kang}
+Myeongjin Kang.
+\emph{Functional hard-sphere fluctuations on a regular Boltzmann lifespan},
+October 2026, 19 pp.,
+\href{https://doi.org/10.5281/zenodo.23429983}{doi:10.5281/zenodo.23429983}
 \bibitem{O}
 OpenAI. \emph{Hard-sphere fluctuations on the regular Boltzmann lifespan},
 September 23, 2026, 54 pp., equation and theorem numbers refer to
