@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HardSphereFluctuations.particles_to_fluid",
+    "HardSphereFluctuations.rest_isStrongFluidSolution",
+    "HardSphereFluctuations.rest_fluidCov",
+    "HardSphereFluctuations.bulk_transient_limit",
+    "HardSphereFluctuations.bulk_variance_growth",
+    "HardSphereFluctuations.hard_sphere_coefficients"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
