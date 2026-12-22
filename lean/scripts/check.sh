@@ -7,7 +7,8 @@ if [[ ${1:-} == --test ]]; then
     exec python3 -B scripts/audit.py --test
 fi
 
-for file in lean-toolchain lakefile.toml lake-manifest.json HardSphereFluctuations.lean CLAIM_MAP.tsv; do
+for file in lean-toolchain lakefile.toml lake-manifest.json HardSphereFluctuations.lean CLAIM_MAP.tsv \
+    RegistryChallenge.lean RegistrySolution.lean comparator.json; do
     if [[ ! -s "$file" ]]; then
         echo "Missing or empty release input: $file" >&2
         exit 1

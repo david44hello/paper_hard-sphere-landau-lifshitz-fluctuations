@@ -1,39 +1,61 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-import HardSphereFluctuations
+public import HardSphereFluctuations.Paper.Statements
+public import HardSphereFluctuations.Paper.KineticTheorem
+public import HardSphereFluctuations.Paper.BackgroundTheorem
+public import HardSphereFluctuations.Paper.VolumeTheorem
+public import HardSphereFluctuations.Paper.FluctuationTheorem
+public import HardSphereFluctuations.Paper.EnergyComplete
+public import HardSphereFluctuations.Paper.BulkTheorems
+public import HardSphereFluctuations.Paper.FluidLimit
 
-#check @HardSphereFluctuations.kin_main
-#print axioms HardSphereFluctuations.kin_main
-#check @HardSphereFluctuations.kin_mark
-#print axioms HardSphereFluctuations.kin_mark
-#check @HardSphereFluctuations.dhm_v4_connection_count_threshold
-#print axioms HardSphereFluctuations.dhm_v4_connection_count_threshold
-#check @HardSphereFluctuations.dhm_v4_gaussian_exponent_allocation
-#print axioms HardSphereFluctuations.dhm_v4_gaussian_exponent_allocation
-#check @HardSphereFluctuations.op_lem
-#print axioms HardSphereFluctuations.op_lem
-#check @HardSphereFluctuations.bg_thm
-#print axioms HardSphereFluctuations.bg_thm
-#check @HardSphereFluctuations.vol_prop
-#print axioms HardSphereFluctuations.vol_prop
-#check @HardSphereFluctuations.flu_energy
-#print axioms HardSphereFluctuations.flu_energy
-#check @HardSphereFluctuations.flu_main_convergence
-#print axioms HardSphereFluctuations.flu_main_convergence
-#check @HardSphereFluctuations.flu_main_coupling_rate
-#print axioms HardSphereFluctuations.flu_main_coupling_rate
-#check @HardSphereFluctuations.bulk_main_transient
-#print axioms HardSphereFluctuations.bulk_main_transient
-#check @HardSphereFluctuations.bulk_main_stationary
-#print axioms HardSphereFluctuations.bulk_main_stationary
-#check @HardSphereFluctuations.bulk_main_diagonal
-#print axioms HardSphereFluctuations.bulk_main_diagonal
-#check @HardSphereFluctuations.bulk_growth
-#print axioms HardSphereFluctuations.bulk_growth
-#check @HardSphereFluctuations.bulk_equal_time_double_integral
-#print axioms HardSphereFluctuations.bulk_equal_time_double_integral
-#check @HardSphereFluctuations.bulk_dynamic_to_static_integral
-#print axioms HardSphereFluctuations.bulk_dynamic_to_static_integral
-#check @HardSphereFluctuations.coupling_lower_bound_core
-#print axioms HardSphereFluctuations.coupling_lower_bound_core
+-- Theorem 2.1
+#check @HardSphereFluctuations.kinetic_process_limit
+#print axioms HardSphereFluctuations.kinetic_process_limit
+-- Lemma 2.2
+#check @HardSphereFluctuations.marked_cumulant_bounds
+#print axioms HardSphereFluctuations.marked_cumulant_bounds
+-- Lemma 3.1
+#check @HardSphereFluctuations.concrete_collision_operator_system_realization_unconditional
+#print axioms HardSphereFluctuations.concrete_collision_operator_system_realization_unconditional
+#check @HardSphereFluctuations.collision_freq_comparable
+#print axioms HardSphereFluctuations.collision_freq_comparable
+#check @HardSphereFluctuations.concrete_unbounded_L_self_adjoint
+#print axioms HardSphereFluctuations.concrete_unbounded_L_self_adjoint
+#check @HardSphereFluctuations.carleman_pointwise_and_dirichlet_form_identity
+#print axioms HardSphereFluctuations.carleman_pointwise_and_dirichlet_form_identity
+-- Theorem 4.1
+#check @HardSphereFluctuations.background_theorem
+#print axioms HardSphereFluctuations.background_theorem
+-- Proposition 5.1
+#check @HardSphereFluctuations.volume_limit
+#print axioms HardSphereFluctuations.volume_limit
+-- Theorem 6.1
+#check @HardSphereFluctuations.fluctuation_convergence
+#print axioms HardSphereFluctuations.fluctuation_convergence
+#check @HardSphereFluctuations.fluctuation_convergence_tests
+#print axioms HardSphereFluctuations.fluctuation_convergence_tests
+#check @HardSphereFluctuations.fluctuation_coupling_rate
+#print axioms HardSphereFluctuations.fluctuation_coupling_rate
+-- Lemma 6.2
+#check @HardSphereFluctuations.two_weight_energy
+#print axioms HardSphereFluctuations.two_weight_energy
+-- Theorem 7.1
+#check @HardSphereFluctuations.bulk_transient_limit
+#print axioms HardSphereFluctuations.bulk_transient_limit
+#check @HardSphereFluctuations.bulk_stationary_limit
+#print axioms HardSphereFluctuations.bulk_stationary_limit
+#check @HardSphereFluctuations.bulk_diagonal_limit
+#print axioms HardSphereFluctuations.bulk_diagonal_limit
+#check @HardSphereFluctuations.bulk_stationary_densities
+#print axioms HardSphereFluctuations.bulk_stationary_densities
+-- Corollary 7.2
+#check @HardSphereFluctuations.bulk_variance_growth
+#print axioms HardSphereFluctuations.bulk_variance_growth
+#check @HardSphereFluctuations.bulk_parabolic_limit
+#print axioms HardSphereFluctuations.bulk_parabolic_limit
+
+-- Proposition 5.1 and Theorem 6.1, one after the other
+#check @HardSphereFluctuations.particles_to_fluid
+#print axioms HardSphereFluctuations.particles_to_fluid

@@ -1,0 +1,197 @@
+version: v0.4
+project:
+  name: >-
+    Hard spheres and fluctuating hydrodynamics: from the particles to the Landau-Lifshitz fluid,
+    the gas at rest, and the growth of temperature fluctuations
+  description: >-
+    The theorem particles_to_fluid takes 13 published results as hypotheses, most of them from one
+    preprint, [O] (Hard-sphere fluctuations on the regular Boltzmann lifespan, September 23, 2026).
+    The other five compared theorems take none. particles_to_fluid is about a finite cloud of
+    hard spheres that move by Newton's laws from a random initial configuration. Its fluctuations
+    are tested with any finite list of pairs of Schwartz functions, one for the solenoidal part of
+    the momentum and one for the temperature. First the diameter of the spheres tends to zero, then
+    the size of the cloud tends to infinity, then the Knudsen number tends to zero (Proposition 5.1
+    and Theorem 6.1, one after the other). The limit is the centered Gaussian solution of the
+    Landau-Lifshitz equations of fluctuating hydrodynamics around a strong solution of the
+    incompressible Navier-Stokes-Fourier system, with the viscosity and the heat diffusivity of the
+    gas. The strong solution on the time interval is a hypothesis too, as in the paper.
+    rest_isStrongFluidSolution proves that for the gas at rest the heat flow of a smooth compactly
+    supported temperature profile is such a solution, and rest_fluidCov that for this background
+    the limit has the covariance with which Section 7 of the paper starts. bulk_transient_limit is
+    the first part of Theorem 7.1: when the scale of the profile tends to infinity, the fields
+    converge to the Gaussian field for a constant temperature gradient, with the excess spectral
+    density (7.1). bulk_variance_growth is the variance growth in Corollary 7.2: for a nonzero
+    gradient the variance of the temperature tested with phi at time t, divided by the square root
+    of t, tends to C_g times the squared integral of phi, with a finite positive constant C_g.
+    hard_sphere_coefficients proves that the viscosity and the heat diffusivity (3.1) of the gas are
+    well defined and positive.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR, math.AP, cond-mat.stat-mech]
+  msc2020: ["82C40", "82C22", "76M35", "60F17"]
+sources:
+- title: >-
+    Newtonian Hard Spheres Generate Landau-Lifshitz Fluid Noise and Giant Temperature Fluctuations
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25439911
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25439911
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. 10.5281/zenodo.25439911 is the concept DOI for all versions. The
+    compared statements use the numbers of its theorems and equations. They cover Proposition 5.1
+    and Theorem 6.1 in one chain of limits, the first part of Theorem 7.1, the variance growth in
+    Corollary 7.2, and the coefficients (3.1).
+- title: Hard-sphere fluctuations on the regular Boltzmann lifespan
+  authors: [OpenAI]
+  id: https://github.com/openai/math/tree/main/preprints/Hard-sphere-fluctuations-on-the-regular-Boltzmann-lifespan-September-23-2026
+  type: paper
+  location: https://github.com/openai/math/tree/main/preprints/Hard-sphere-fluctuations-on-the-regular-Boltzmann-lifespan-September-23-2026
+  relationship: other
+  note: >-
+    Preprint, September 23, 2026, 54 pages, called [O] here. Source of 12 of the 13 hypotheses of
+    particles_to_fluid: PastedFlowExists and TruncatedFlowRegular (Section 3.1, from Deng, Hani and
+    Ma), GaussianTarget (Proposition 2.5), SharpCumulantLimits (Theorem 5.1), PastedGaussianLimit
+    (Proposition 6.2), DiscrepancyBound (Proposition 7.1), AutonomousPartition (Lemma 4.1),
+    KineticEnvelope (Lemma 3.1), IndependentFactors (Proposition 4.5), InitialCumulants (Proposition
+    2.1), StoppedSumBound ((4.24), in the proof of Lemma 4.8) and CoarseHistoryBound (Theorem 3.3 (a)
+    with Lemma 3.4 (iii)). Lean does not prove them.
+- title: Long time derivation of the Boltzmann equation from hard sphere dynamics
+  authors: [Yu Deng, Zaher Hani, Xiao Ma]
+  id: "arXiv:2408.07818v3"
+  type: paper
+  location: https://arxiv.org/abs/2408.07818v3
+  relationship: other
+  note: >-
+    Version 3, called [DHM] here. Source of the hypothesis HardSphereFlowExists of
+    particles_to_fluid (Proposition 1.2, a theorem of R. K. Alexander, thesis, Berkeley 1975). [O]
+    takes the content of PastedFlowExists and TruncatedFlowRegular from Definition 4.3, Proposition
+    4.5 and Appendix A. Lean does not prove these results.
+- title: Functional hard-sphere fluctuations on a regular Boltzmann lifespan
+  authors: [Myeongjin Kang]
+  id: 10.5281/zenodo.23429983
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23429983
+  relationship: background
+  note: >-
+    October 2026. Building on [O], it proved earlier the convergence of the hard-sphere fluctuations
+    in path space for finite lists of smooth compactly supported tests (Theorem 1.2). No result
+    from it is a hypothesis here.
+related_formalizations:
+- id: https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/131fd6687d63844bad63f724ec859cc565d5fe0b/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the same paper, with 32 theorems. The present library
+    has 151 theorems, among them the six that are compared here.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    From hard spheres to Landau-Lifshitz fluid noise, and growing temperature fluctuations
+  abstract: >-
+    The theorem particles_to_fluid takes 13 published results as hypotheses, most of them from one
+    preprint, [O]. The other five theorems take none. Lean 4 proofs of six statements on the
+    fluctuations of a hard-sphere gas. (1) Given these results and a strong solution of the
+    incompressible Navier-Stokes-Fourier system, the fluctuations of a finite cloud of moving hard
+    spheres converge, in three successive limits, to the Gaussian solution of the Landau-Lifshitz
+    equations. (2) For the gas at rest with a smooth, compactly supported temperature profile
+    the strong solution exists. (3) There the limit has the
+    covariance from which the next theorems start. (4) For a temperature profile whose scale tends to
+    infinity, the fields converge to the Gaussian field for a constant gradient, with an explicit
+    excess spectral density. (5) If this gradient is not zero, the variance of the temperature grows
+    like the square root of time for every test of nonzero integral. (6) The viscosity and the heat diffusivity of
+    the gas are well defined and positive.
+status:
+  completeness: partial
+  scope: >-
+    The six compared theorems cover both halves of the title: the passage from the spheres to the
+    fluctuating fluid, and the giant temperature fluctuations. The following main results of the
+    paper are proved in the library of this package but are not compared here: Theorem 2.1, Lemma
+    2.2, Lemma 3.1, Theorem 4.1, Proposition 5.1 and Theorem 6.1 in their own forms, Lemma 6.2, the
+    late-time limits of Theorem 7.1 with the densities (7.2), and the parabolic scaling limit of
+    Corollary 7.2. Theorem 2.1 and Proposition 5.1 take the same 13 published results as hypotheses,
+    and Lemma 2.2 takes 8 of them. They are left out to keep the statement file, which imports only
+    Mathlib, under 1,000 lines. CLAIM_MAP.tsv lists all 151 theorems of the library. The paper is
+    at
+    https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations. Not proved in
+    Lean are the 13 published results and the existence of strong solutions of the fluid system for
+    general initial data. No single theorem joins the limits that start from the particles to the
+    limits of Section 7: bulk_transient_limit starts from the Gaussian solution with which
+    particles_to_fluid ends, for the gas at rest, and rest_fluidCov proves that the covariances
+    agree.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    (1) particles_to_fluid joins two results of the paper. It is about finite lists of tests, with
+    paths in D([0, T], R^m) in the first limit and in C([0, T], R^m) in the other two. The paths with
+    values in a negative Hermite space and the rate in Theorem 6.1 are separate theorems of the
+    library. (2) The limits are taken along any countably generated filter, so sequences and real
+    parameters are both covered. (3) The solution of the Boltzmann equation is classical in the
+    sense of continuous derivatives in t and x. A strong solution of the fluid system is a
+    continuously differentiable curve in every Sobolev space H^n on the closed interval [0, T].
+    (4) Three of the 13 hypotheses are not printed in this form. CoarseHistoryBound puts two printed
+    statements of [O] together. StoppedSumBound is an estimate from inside a proof of [O]. The clause
+    of TruncatedFlowRegular that preimages of null sets are null sets follows from (4.4) of [DHM].
+    AUDIT_NOTES.md lists where a hypothesis differs in form from the text of its source. (5) The
+    theorems of Section 7 hold for all positive values of the viscosity and the heat diffusivity,
+    for every Gaussian solution and every version with continuous paths. bulk_transient_limit does
+    not need a nonzero gradient. (6) A configuration without a motion in the sense of the definition
+    moves by free flight. By the first two hypotheses such configurations have probability zero.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements were compared with the paper, and the proofs were checked with Lean's kernel and lake comparator."
+alignment:
+  namespace: HardSphereFluctuations
+  statements:
+  - source: "Proposition 5.1 and Theorem 6.1, one after the other, for finite lists of Schwartz tests: the fluctuations of the finite cloud (5.1) of hard spheres converge as the diameter tends to 0 (in law in D([0, T], R^m) with the Skorokhod J1 topology), then as the cutoff radius tends to infinity, then as kappa tends to 0. The last limit is the centered Gaussian solution of (6.3)-(6.4). Hypotheses: a strong solution of (4.2) on [0, T] with the coefficients of the gas, and 13 published results (HardSphereFlowExists, PastedFlowExists, GaussianTarget, SharpCumulantLimits, PastedGaussianLimit, DiscrepancyBound, TruncatedFlowRegular, AutonomousPartition, KineticEnvelope, IndependentFactors, InitialCumulants, StoppedSumBound, CoarseHistoryBound)."
+    lean: HardSphereFluctuations.particles_to_fluid
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7, the gas at rest: for D, L, T > 0, every real nu and every smooth b with compact support, u = 0, p = 0 and the heat flow of L b(x / L) are a strong solution of (4.2) on [0, T]."
+    lean: HardSphereFluctuations.rest_isStrongFluidSolution
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7, the gas at rest: for nu, D, L, T > 0 and this background, the covariance of the Gaussian solution in Theorem 6.1 is the covariance with which Theorem 7.1 starts, at all times in [0, T]."
+    lean: HardSphereFluctuations.rest_fluidCov
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7.1, first part, with the density (7.1): for the profiles R b(x / R) and nu, D > 0, the Gaussian solutions converge in law as R tends to infinity, jointly on every finite list of Schwartz tests, in continuous paths on [0, T]. The limit is the Gaussian field for the constant gradient g = grad b(0)."
+    lean: HardSphereFluctuations.bulk_transient_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 7.2, variance growth, for a constant gradient g != 0 and nu, D > 0: the variance of the temperature tested with a Schwartz function phi at time t, divided by sqrt(t), tends to C_g (int phi)^2, with 0 < C_g < infinity. If int phi != 0, the probability of every bounded interval tends to 0, so there is no limit law as t tends to infinity (in the paper: no stationary thermal law)."
+    lean: HardSphereFluctuations.bulk_variance_growth
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 3, Eq. (3.1), for the hard-sphere gas: the inverse of the linearized collision operator exists on the components of A and J and is unique up to null sets, and the viscosity nu and the heat diffusivity D are positive."
+    lean: HardSphereFluctuations.hard_sphere_coefficients
+    module: RegistryChallenge
+    status: proved
