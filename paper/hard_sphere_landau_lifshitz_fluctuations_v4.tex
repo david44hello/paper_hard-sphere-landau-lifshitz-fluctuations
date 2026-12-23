@@ -1,0 +1,2258 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,booktabs,enumitem,xurl}
+\usepackage{graphicx,tikz}
+\usepackage{microtype,needspace}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Newtonian Hard Spheres Generate Landau-Lifshitz Fluid Noise and Giant Temperature Fluctuations},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\operatorname{Pr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kap}{\kappa}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\leray}{\mathbb P}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{6\p@ \@plus 2\p@ \@minus 2\p@}{-0.5em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\title[Hard Spheres, Fluid Noise, and Giant Temperature Fluctuations]{Newtonian Hard Spheres Generate Landau--Lifshitz Fluid Noise and Giant Temperature Fluctuations}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82C40; Secondary 82C22, 76M35, 60F17}
+\keywords{hard-sphere gas, fluctuating Boltzmann equation, Landau--Lifshitz fluctuating hydrodynamics, incompressible Navier--Stokes--Fourier equations, giant nonequilibrium temperature fluctuations, functional central limit theorem}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25439912}{December 20, 2026, 05:42 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MLOAL.KXDAX}{mathpreprints.org/MLOAL.KXDAX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A gas of elastic hard spheres obeys Newton's laws and is random only at time zero.
+At equilibrium, its fluctuations are known to follow the fluctuating
+hydrodynamics of Landau and Lifshitz. We prove this for a gas with
+a slow flow and small temperature differences. In the limit of low density, as long as the
+Boltzmann equation has a regular solution, the phase-space fluctuations converge as
+random paths to a solution of the fluctuating Boltzmann equation. In successive limits of
+large volume and small Knudsen number, the
+fluctuations of the divergence-free momentum and of the temperature satisfy the Landau--Lifshitz equations around smooth
+solutions of the incompressible Navier--Stokes--Fourier equations. We also find the exact order
+of the error in the last limit. In a gas at rest with a temperature gradient, the
+temperature fluctuations become giant: for a wide temperature profile at late times,
+the excess of their spectrum over equilibrium grows like $|k|^{-4}$ at small wave vectors $k\ne0$, as predicted
+in 1982, and vanishes for $k$ along the gradient.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\fontsize{7.5}{8.6}\selectfont Public chronology (UTC; \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-20, 05:42 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25439912}{doi:10.5281/zenodo.25439912} (latest \href{https://doi.org/10.5281/zenodo.25439911}{25439911}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 12:56 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25450961}{doi:10.5281/zenodo.25450961} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 22:12 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25545057}{doi:10.5281/zenodo.25545057} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/MLOAL.KXDAX/mv3/}{mv3}
+\item \textbf{2026-12-23, 21:00 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25580606}{doi:10.5281/zenodo.25580606} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v4}{GitHub v4}
+\end{itemize}}
+
+\footnotetext[2]{\fontsize{7.5}{8.5}\selectfont\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v3/lean} (6 registry theorems checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32; all 151 statements built and checked for axioms in Lean; Palomar entry for those 6 statements: \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000173&version=1} ). All 9 numbered results of Sections~2--7 (Theorems~2.1, 4.1, 6.1, and~7.1, Lemmas~2.2, 3.1, and~6.2, Proposition~5.1, and Corollary~7.2) are proved for the paper's own objects without assuming any step of this paper's proofs: 133 of 151 checked statements (including Lemma~3.1, Theorems~4.1, 6.1, and~7.1, Lemma~6.2, and Corollary~7.2) are proved without outside results under their stated hypotheses, and 18 take further inputs. Of those 18, 7 (including Lemma~2.2, Theorem~2.1, Proposition~5.1, and the particle-to-fluid chain) are proved from 13 cited results of \cite{Alex,DHM,O}, 8 of which suffice for Lemma~2.2, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms, with three in a form derived from the text as noted in the Lean README), while 11 are older forms that none of the 9 results assumes (3 take Lions' theorem, which the library proves, and 8 are statements about 4 abstract records, some of whose fields are steps of this paper). The limits are sequential (Section~7 is linked to the particle chain via matching covariances rather than one combined theorem), and equilibrium thermal variance is stated for Schwartz tests. Among the parts that are not formalized in Lean are Lemmas~A.1 and~C.1, the explicit lower bounds for $\nu$ and $D$ in Section~3, the remark after Proposition~5.1 on negative-Hermite paths in the volume limit, the closed form of $C_g$ and other dimensions in Section~7, and Conjecture~8.1.}
+\setcounter{footnote}{2}
+\section{Introduction}
+
+\paragraph{Noise from a deterministic motion.}
+Consider a gas of identical elastic balls. We draw their positions and
+velocities at random at time zero. From then on each ball flies freely until it
+hits another one, and nothing else is random. If we repeat the experiment, the
+gas as a whole moves in almost the same way every time, but small deviations
+remain, and they differ from one run to the next. Landau and Lifshitz \cite{LL} proposed in 1957 to add white noise to the stress and to the heat
+flux in the equations of fluid mechanics. Linearized around the mean flow, these equations
+describe the deviations. How can a deterministic motion produce this noise?
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_giant_fluctuations.pdf}
+\caption{Temperature noise of a hard-sphere gas at rest, without and with a mean temperature gradient~$g$. Left: a random sample of
+the stationary limit field, not of a gas of particles, averaged along the line of sight. Both rows use the same sample of white noise and the
+same colors, and dark is cold. The sample contains the wave numbers from $0.16\,k_*$ to $2.4\,k_*$.
+Right: the spectrum \eqref{int:spectrum} on logarithmic axes. Its two terms are equal at
+$k_*=\bigl(5|g|^2/(2D(D+\nu))\bigr)^{1/4}$ for $k\perp g$. In the top row (earlier results), the equilibrium line is proved in~\cite{BGSSfluid} and
+the dashed curve was predicted in~\cite{KCD}. The bottom row (this paper) shows Theorem~\ref{bulk:main}, for a wide profile at late times and for weight functions of integral zero.}
+\label{int:fig}
+\end{figure}
+
+The question belongs to Hilbert's sixth problem \cite{Hil}, which asks for
+``the limiting processes [\,\dots] which lead from the atomistic view to the laws
+of motion of continua.'' For the \emph{averages} of a hard-sphere gas, Deng, Hani,
+and Ma carried out this program: they passed from Newton's laws to the Boltzmann
+equation on every regular time interval \cite{DHM}, and from there to the
+equations of fluid mechanics \cite{DHMfluid}. For the \emph{fluctuations} this was done at equilibrium by Bodineau, Gallagher,
+Saint-Raymond, and Simonella \cite{BGSSfluid}. We know of no earlier proof that leads from the
+motion of the balls to the fluctuating equations of the fluid when the flow moves or the
+temperature varies, and we give one here.
+
+\paragraph{Giant fluctuations.}
+The most striking prediction concerns a fluid at rest whose temperature is not
+uniform. A small random velocity carries warm fluid into a colder region and
+leaves a temperature fluctuation behind. Long waves decay slowly, so they have a
+long time to build up such fluctuations. In 1982 Kirkpatrick, Cohen, and Dorfman
+\cite{KCD} predicted that the intensity of the fluctuations with wave vector $k$
+grows like $|k|^{-4}$ as $k\to0$; see also \cite{RP} and the review \cite{DKS}. Light scattering confirmed the law in liquids \cite{LGS,SGSL}. In weightlessness, where
+buoyancy does not damp the long waves, the fluctuations grew much further, until the
+thickness of the layer limited them \cite{Takacs}. They are now called \emph{giant}. For the hard-sphere gas we obtain in the
+stationary regime, in units specified below, the spectral density
+\begin{equation}\label{int:spectrum}
+ S(k)=\frac25+\frac{|P_k g|^2}{D(D+\nu)\,|k|^4},\qquad
+ P_k g=g-\frac{(k\cdot g)\,k}{|k|^2}.
+\end{equation}
+Here $g$ is the temperature gradient, and $\nu$ and $D$ are the viscosity and the
+heat diffusivity of the gas. The first term is the noise of a gas in equilibrium. It equals
+$1/c$, where $c=\frac52$ is the heat capacity of the gas at constant pressure, per particle
+and in units of Boltzmann's constant.
+The second term vanishes when $k$ is parallel to $g$. At any other fixed angle it
+grows by a factor of $16$ when the wavelength doubles; see Figure~\ref{int:fig}.
+
+\paragraph{The equations.}
+We describe the gas on the scale of a fluid. Its density, velocity, and
+temperature are $1-\kap\theta$, $\kap u$, and $1+\kap\theta$ up to terms of order
+$\kap^2$, where the Knudsen number $\kap$ measures the mean free path. So the gas differs from equilibrium only by a
+relative amount of order $\kap$. Even this changes its fluctuations at order one, and in the long waves the effect of the
+temperature gradient dominates. The pair $(u,\theta)$
+solves the incompressible Navier--Stokes--Fourier equations \eqref{bg:NSF}. Around
+this flow we derive, for the divergence-free part $U$ of the momentum fluctuation and for the
+temperature fluctuation $\Theta$, the equations
+\begin{equation}\label{int:LL}
+\begin{aligned}
+ \dd U&=\{\nu\Delta U-\leray[(u\cdot\nabla)U+(U\cdot\nabla)u]\}\,\dd t
+        +\leray\,\nabla\cdot\dd\mathcal S,\qquad \nabla\cdot U=0,\\
+ \dd\Theta&=\{D\Delta\Theta-u\cdot\nabla\Theta-U\cdot\nabla\theta\}\,\dd t
+        +\nabla\cdot\dd\mathcal J ,
+\end{aligned}
+\end{equation}
+where $\leray$ projects onto divergence-free fields. The random stress
+$\mathcal S$ and the random heat flux $\mathcal J$ are independent white noises in
+space and time, as strong as at equilibrium. The temperature fluctuation $\Theta$ is taken at constant pressure, as in \cite{BGSSfluid}, and observed through the function $(|v|^2-5)/5$ of the velocity $v$. The kinetic temperature, observed through
+$(|v|^2-3)/3$, also contains two-fifths of the pressure fluctuation, which corresponds to $|v|^2/3$. In the gas this part travels as sound, much faster than the fluid moves, and it is not described by
+\eqref{int:LL}.
+
+One operator, the inverse of the linearized collision operator,
+determines the two transport coefficients and the strength of both noises. The
+term $-U\cdot\nabla\theta$ carries heat across the gradient and produces the second term in \eqref{int:spectrum}.
+
+All randomness of the gas lies in its initial state, and yet the noise in \eqref{int:LL}
+is independent of the fluctuations at time zero. The reason is a separation of scales.
+The initial fluctuation field sees the positions of the balls only through smooth
+averages, while the pairs that collide, and their directions after the collision,
+depend on distances comparable to the diameter. In the limit this unseen part of the
+initial state acts as an independent noise; see also \cite{BGSS,BGSSfluid}.
+
+\paragraph{Results.}
+We take three limits one after another, and then let the scale of the temperature
+profile grow:
+\[
+\begin{array}{@{}l@{\qquad}l@{}}
+ \text{hard spheres} & \\
+ \ \downarrow\ \text{fluctuating Boltzmann equation} & \text{diameter}\to0\ \text{(Theorem~\ref{kin:main})}\\
+ \ \downarrow\ \text{Landau--Lifshitz equations \eqref{int:LL}} & \text{volume}\to\infty,\ \text{then }\kap\to0\
+   \text{(Proposition~\ref{vol:prop}, Theorem~\ref{flu:main})}\\
+ \ \downarrow\ \text{giant fluctuations \eqref{int:spectrum}} & \text{scale of the profile}\to\infty\ \text{(Theorem~\ref{bulk:main})}
+\end{array}
+\]
+
+\emph{Convergence of paths.} Theorem~\ref{kin:main} shows that the fluctuation
+field of the gas converges as a random path with values in a Hilbert space of
+distributions, jointly with the densities of mass, momentum, and energy. It holds
+on every interval on which the Boltzmann equation has a regular solution. At finitely many times and for compactly supported tests, the convergence is the main theorem of \cite{O}. For the
+paths we must exclude large changes in short times, and here the difficulty is a collision between two balls that earlier collisions have already
+linked, for instance a pair that meets for a second time. Such a recollision
+has no time variable of its own, and we cannot integrate over the moment at which
+it happens. We therefore shift the times of all collisions of a history together, and
+the recollision moves along with the others. This common shift appears first in
+Kang \cite{Kang}, for the paths of finitely many observations. We found it independently, and we became aware of Kang's paper at posting time, on the
+day of our first version. Theorem~\ref{kin:main} goes further and treats the whole fluctuation field, together with tests that grow with
+the velocity. The energy is such a test, so the fluid limit needs them, and the statement for the whole field carries over to the fluid.
+
+\emph{The fluid limit and its rate.} Theorem~\ref{flu:main} gives the equations
+\eqref{int:LL} along every smooth solution $(u,\theta)$ with localized data. The idea is to follow an observation of momentum and temperature
+backwards in time. Collisions do not change the total momentum and energy of two balls, so they do not act on the observation itself. But the free
+flight adds a small correction to it, and collisions act on this correction. It produces the friction and the noise, and
+through the collisions with the moving gas also the terms with $u$ and $\theta$ in \eqref{int:LL}; see Section~\ref{flu:section}. The theorem
+also gives the exact order $\kap\sqrt{\log(1/\kap)}$ of the error in the last
+limit, for the best possible coupling of the kinetic and the fluid paths. The logarithm comes from short times. On intervals shorter than $\kap^2$ the kinetic
+path is smooth, while the fluid path is as rough as Brownian motion and moves by
+about $\kap$. There are about $\kap^{-2}$ such intervals, and the largest of so
+many Gaussian increments is larger than a typical one by a factor of order
+$\sqrt{\log(1/\kap)}$.
+
+\emph{Giant fluctuations.} Theorem~\ref{bulk:main} derives \eqref{int:spectrum} in a gas without walls, for waves that are much shorter than the scale of the temperature profile,
+along with how the excess builds up in time and its space-time spectrum. Formula \eqref{int:spectrum} is a law for differences: it holds
+for observations whose weight function has integral zero, such as the difference of
+the readings of two thermometers. A single thermometer behaves differently. Its
+weight function has a nonzero integral, and Corollary~\ref{bulk:growth} shows
+that in the limit of a wide profile the variance of its reading never settles but grows like the square root of
+time.
+
+\paragraph{Earlier work.}
+Table~\ref{int:table} lists the rigorous results on fluctuations of the hard-sphere gas on
+which we build. For short times, the convergence of paths in a Hilbert space of
+distributions, as we prove it here, is due to \cite{BGSS}. In \cite{BGSSfluid} the fluid limit is taken as a single
+joint limit, whereas we take our limits one after another. For a different model, with
+bounded collision kernels on the torus, Wu \cite{Wu} passes from a fluctuating Boltzmann equation to the
+Landau--Lifshitz equation for the velocity. The theorem proves that the Hamiltonian of the first
+equation converges to that of the second. The Hamiltonians encode the drift and the noise of the equations, but the
+convergence of the random paths is not treated.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Work & State of the gas & Time interval & What converges & Limit equation\\
+\midrule
+van Beijeren et al.\ 1980 \cite{BLLS} & equilibrium & short & covariance & Boltzmann\\
+Spohn 1981 \cite{Spohn} & general & short & covariance & Boltzmann\\
+Bodineau et al.\ 2023 \cite{BGSS} & general & short & paths & Boltzmann\\
+Bodineau et al.\ 2024 \cite{BGSSlong} & equilibrium & long & paths & Boltzmann\\
+Bodineau et al.\ 2024 \cite{BGSSfluid} & equilibrium & every & paths, one joint limit & fluid\\
+OpenAI 2026 \cite{O} & general & regular & finitely many times & Boltzmann\\
+Kang 2026 \cite{Kang} & general & regular & paths, finite lists of tests & Boltzmann\\
+\midrule
+This paper & general & regular & paths in a Hilbert space & Boltzmann\\
+This paper & $O(\kap)$ from equilibrium & regular & paths, successive limits & fluid\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Rigorous results on the fluctuations of the hard-sphere gas. ``Regular'' is every interval on which the equation for the mean, Boltzmann's equation or
+\eqref{bg:NSF}, has a regular solution.}\label{int:table}
+\end{table}
+
+For the mean flow, Gallagher and Tristani
+\cite{GT} proved that solutions of the Boltzmann equation stay close to a given
+smooth solution of the fluid equations, and
+they mention an error of order $\kap^{1/2}$ for smooth data that is probably not optimal. Theorem~\ref{bg:thm} gives the order
+$\kap$ for the data that we need. On the torus and at constant density and temperature, this order is due to De Masi,
+Esposito, and Lebowitz \cite{DEL}.
+
+\paragraph{What we use from other work.}
+Only Section~\ref{kin:sec}, with Appendix~\ref{app:hist}, needs the estimates of \cite{O}, which in turn rest on
+\cite{DHM}. We use the bounds on the initial state, the expansion in collision
+histories, the sharp bounds on connected histories, the Gaussian limit of an
+auxiliary motion, and the small probability that the auxiliary and true motions differ. Proposition~\ref{vol:prop} uses Theorem~\ref{kin:main} for its first limit.
+The passage from the Gaussian kinetic field to the fluid and to \eqref{int:spectrum}, in Sections~\ref{op:sec}, \ref{bg:sec},
+\ref{flu:section}, and~\ref{bulk:sec}, is proved here in full.
+
+\paragraph{Notation.}
+Integration over the unit sphere $S^2$ uses ordinary surface area. For two
+velocities $v,v_*$ and $\omega\in S^2$ we write
+\[
+ B=[(v-v_*)\cdot\omega]_+,\qquad
+ v'=v-\big((v-v_*)\cdot\omega\big)\omega,\qquad
+ v_*'=v_*+\big((v-v_*)\cdot\omega\big)\omega,
+\]
+and $\Delta h=h'+h_*'-h-h_*$ for the change of a function $h$ of the velocity in a
+collision. The Laplacian in space is written $\Delta_x$ wherever both occur.
+Appendices~\ref{app:hist}--\ref{app:adj} contain the longer estimates.
+A reader who is mainly interested in the giant fluctuations can go from here to Section~\ref{bulk:sec}, which starts from the statement of Theorem~\ref{flu:main}.
+
+\needspace{8\baselineskip}
+\section{From hard spheres to the fluctuating Boltzmann equation}\label{kin:sec}
+
+We use the normalization of \cite{O}. Write $z=(x,v)\in\R^3\times\R^3$,
+let $\eps$ be the diameter of the balls, and put $\mu=\eps^{-2}$. The initial state is
+drawn from the grand-canonical law
+\begin{equation}\label{kin:law}
+ \frac{1}{\mathcal Z_\eps}\frac{\mu^N}{N!}
+ \mathbf 1_{\{\min_{i<j}|x_i-x_j|>\eps\}}
+ \prod_{i=1}^N f_0(z_i)\,\dd z_i,\qquad N\ge 0 ,
+\end{equation}
+where the constraint is void for $N<2$. The number $N$ of balls is random and of order
+$\mu$. After time zero the balls fly freely and collide elastically. This motion is
+defined for almost every initial state \cite[Proposition 1.2]{DHM}, by an argument of
+Alexander \cite{Alex}, and at a collision we take the outgoing velocities. For a function $\phi$ on phase space we write
+\[
+ \zeta_t^\eps(\phi)=\mu^{-1/2}
+ \left(\sum_{j=1}^N\phi(z_j(t))-\E\sum_{j=1}^N\phi(z_j(t))\right).
+\]
+We subtract the exact microscopic mean and not its limit, since the excluded volume
+alone can shift the mean by an amount that is visible on this scale
+\cite[Proposition 2.1(iii)]{O}.
+
+\paragraph{The two limit equations.}
+As $\eps\to0$, the mean density of the balls, divided by $\mu$, tends to the solution of the Boltzmann equation
+\[
+ \partial_t f+v\cdot\nabla_xf=\int B\,\big(f'f_*'-f f_*\big)\,\dd v_*\,\dd\omega ,\qquad f|_{t=0}=f_0 ,
+\]
+see \cite{DHM}. Here $f_*=f(x,v_*)$, and $f'$, $f_*'$ are the values at the velocities $v'$, $v_*'$ after a collision. We call the solution
+\emph{regular} on $[0,T]$ if it has the smoothness and the Gaussian decay in $v$ required in Theorem~\ref{kin:main}.
+A small fluctuation around $f$ is carried along by the free flight, and it is changed
+by collisions with the balls of the mean flow. On a test $\phi$ these two effects act through
+\[
+ \mathcal A_t\phi=v\cdot\nabla_x\phi+\int B\,f_t(x,v_*)\,\Delta\phi\,\dd v_*\,\dd\omega .
+\]
+The limit of the fluctuations is the centered Gaussian field $\zeta$ that solves the \emph{fluctuating Boltzmann equation}
+\[
+ \dd\zeta_t(\phi)=\zeta_t(\mathcal A_t\phi)\,\dd t+\dd W_t(\phi),\qquad
+ \E\,|W_t(\phi)|^2=\frac12\int_0^t\!\!\int B\,f_s f_{s,*}\,(\Delta\phi)^2\,\dd x\,\dd v\,\dd v_*\,\dd\omega\,\dd s .
+\]
+The noise $W$ is Gaussian, has independent increments in time, and is independent of $\zeta_0(\phi)$, which has the variance
+$\int f_0\phi^2\,\dd z$. The formula shows where the noise comes from: collisions occur at the rate $B f f_*$, each of them changes the observation by
+$\Delta\phi$, and the factor $\frac12$ corrects for counting each pair twice. Conserved quantities have $\Delta\phi=0$, so collisions create no noise in them.
+
+\paragraph{The theorem.}
+Let $\chi(v)=(1,v_1,v_2,v_3,|v|^2)$ list the conserved quantities. We also fix a finite
+list $\phi_1,\ldots,\phi_b$ of smooth tests with
+\begin{equation}\label{kin:tests}
+ |\phi|+|\nabla_x\phi|\le C(1+|v|)^2,\qquad
+ \lim_{R\to\infty}\sup_{|x|>R,v}\frac{|\phi(x,v)|}{(1+|v|)^2}=0 .
+\end{equation}
+Every smooth test with compact support in $x$ that satisfies the first bound is allowed.
+We collect these observations in the real Hilbert space
+\[
+ \mathcal H= H^{-5}(\R^6)\oplus H^{-3}(\R^3)^5\oplus\R^b,\qquad
+ \Psi(z)=\big(\delta_z,\chi(v)\delta_x,(\phi_j(z))_{j=1}^b\big).
+\]
+Here $H^{-s}$ is the dual of the inhomogeneous Sobolev space $H^s$, and
+$\zeta^\eps(\Psi)$ denotes the centered sum with this vector observable. The numbers $5$ and $3$ are the smallest integers $s$ for which
+a point mass in $\R^6$ or in $\R^3$ is a Lipschitz function of its position with values in $H^{-s}$.
+
+\begin{theorem}\label{kin:main}
+Suppose that \cite[Assumption 1.1]{O} holds on $[0,T]$.
+In detail, $f_0$ is a smooth probability density and for some $\beta>0$,
+\[
+ \sum_{a\in\mathbb Z^3}\sup_{|x-a|\le1,v}
+ e^{2\beta|v|^2}\big(f_0(x,v)+|\nabla_x f_0(x,v)|\big)<\infty .
+\]
+The nonnegative classical Boltzmann solution $f$ with this datum and
+collision convention \cite[(1.2)--(1.4)]{O} satisfies
+$\sup_{t\in[0,T],x,v}e^{2\beta|v|^2}f_t(x,v)<\infty$.
+Then $\zeta^\eps(\Psi)$ converges in law in
+$D([0,T],\mathcal H)$ with the Skorokhod $J_1$ topology to a continuous
+centered Gaussian process. Its phase-space component is the fluctuating
+Boltzmann field of \cite[Theorem 1.2]{O}. Its five spatial components tested
+against $w\in H^3(\R^3)$ and its scalar components are the same field tested against
+$\chi_j(v)w(x)$ and $\phi_j$, respectively. Joint covariances are given
+by \cite[(2.23)]{O}.
+\end{theorem}
+
+The limit is thus the field $\zeta$ from above, and \eqref{vol:cov} below writes out its covariance in the units of a fluid.
+At finitely many times and for compactly supported tests the convergence is the main
+theorem of \cite{O}. For paths and every finite list of such tests it was proved by Kang
+\cite[Theorem~1.2]{Kang}. A limit of paths with values in a space of distributions is not part of that theorem \cite[\S9]{Kang}. For short times on the torus, Bodineau, Gallagher,
+Saint-Raymond, and Simonella \cite[Theorem~2]{BGSS} proved it in a Hilbert space of
+distributions. Here we have the whole regular interval, the whole space, and tests that
+grow quadratically in the velocity. We need all three later: the energy density is
+such a test, and the fluid limit concerns the field and not only finitely many of its
+values. A reader who accepts Theorem~\ref{kin:main} may go on to Section~\ref{op:sec}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_time_shift.pdf}
+\caption{Why a recollision is rare in a short window. (a)~A history of three hard
+disks in the plane, seen in one space coordinate. Disk~$1$ hits disk~$2$, disk~$2$
+hits disk~$3$, and then disk~$2$ comes back to disk~$1$. The vertical bars mark the
+contacts. Velocities and contact directions stay fixed. When the two free times
+$t_1$ and $t_2$ move by $s$ (thin to bold), the recollision moves by $s$ as well, and
+the starting points slide along the first flights.
+(b)~The free times $t_1<t_2$. In the shaded set the recollision falls into the
+window~$I$ of length~$h$. A line in the direction of the shift stays in this set for a length in $s$ of
+at most~$h$.}
+\label{kin:fig}
+\end{figure}
+
+\paragraph{How the proof works.}
+The convergence at finitely many times is known, so we have to control the paths. By Kolmogorov's criterion it is enough that over a time $h$ the
+fourth moment of the increment is at most $Ch^2$, uniformly in $\eps$. A ball that does not collide moves little in a short time. Everything therefore
+rests on one question: how likely is a given ball to collide during a short interval $I=(u,w]\subset[0,T]$ of length $h=w-u$? We expect a
+probability of order $h$, and since a fourth moment involves four balls, we need this for up to four balls at once.
+
+To estimate this probability we list the earlier collisions that have influenced the ball, and we call such a list a history. Suppose first that the
+two balls that collide in $I$ have not been linked by earlier collisions, not
+even through other balls. Then the time of their collision is a free variable, and integrating over $I$ gives a factor of $h$.
+In a recollision, by contrast, the two balls have already been linked by earlier collisions. The earlier collisions determine when they meet, and no
+variable is left to integrate over. We solve this difficulty by moving all collisions of the history at once. If we shift all free times
+by the same amount $s$ and correct the starting points so that no velocity or direction changes, then the recollision also happens
+later by $s$; see Figure~\ref{kin:fig}. We can therefore integrate along lines in the direction of this shift, and on each line the recollision stays in $I$ for a
+length of at most $h$. This common shift appears first in Kang \cite{Kang}.
+
+\subsection{A collision in a short interval}
+
+In the true motion we have no bound in advance for the number of balls that earlier collisions connect with a given one. We therefore first replace the
+true motion by the \emph{pasted dynamics} of \cite[\S3.1]{O}, in which this number is limited by construction. It
+divides $[0,T]$ into $L$ slabs of length $\tau=T/L$. Within a slab, two balls that meet
+scatter only as long as the group of balls connected by previous collisions of this slab
+stays below prescribed limits of size and complexity. Otherwise they pass through each other.
+At the beginning of the next slab all groups start anew. The
+two motions agree with a probability so close to one that the difference does not matter
+in the end \cite[Proposition 7.1]{O}. We fix one choice of the limits as in
+\cite[Theorems 4.9 and 5.1, Proposition 7.1]{O}.
+
+For each particle we record its phase points at the times $u$ and $w$, its maximum
+speed $V$ on $[0,T]$, and the indicator $B_I$ of the event that it
+scatters at least once in $I$. We allow any fixed finite number of further phase points.
+Let $F_r^\eps$ be the expectation of the sum of point masses on ordered $r$-tuples of
+distinct particle records, divided by $\mu^r$. Its factorial cumulants $c_r^\eps$ are defined by
+\[
+ F_r^\eps=\sum_\pi\bigotimes_{D\in\pi} c_{|D|}^\eps ,
+\]
+where $\pi$ runs through the partitions of the $r$ labels and the factors are placed on
+their respective coordinates. For $r=2$ this is $c_2^\eps=F_2^\eps-F_1^\eps\otimes F_1^\eps$. For $r\ge2$ the measure $c_r^\eps$
+describes how far $r$ particles are from being independent. The next lemma answers our question for up to four particles, with
+weights that grow in the velocity. Here $V_j$ and $B_{I,j}$ refer to the $j$-th
+particle.
+
+\begin{lemma}\label{kin:mark}
+For $1\le r\le4$, $d\ge0$, $A>0$ fixed, set
+$W_d=\prod_{j=1}^r(1+V_j)^d$. Uniformly in the interval and the
+observation times, for sufficiently small $\eps$,
+\begin{equation}\label{kin:bounds}
+ \int W_d\,\dd|c_r^\eps|\le C\mu^{1-r},\qquad
+ \int B_{I,1}W_d\,\dd|c_r^\eps|\le C\mu^{1-r}(h+\eps^A).
+\end{equation}
+\end{lemma}
+
+Kang proved the estimate with $B_I$ for bounded observations \cite[Lemma~4.1 and
+\S6]{Kang}. We need the velocity weights, and we integrate differently: we reach the boundary of
+the domain along straight lines, which loses only one factor $\eps$ of the gain from links between particles at time zero.
+
+Fast particles are rare. Let $Y=N+\sum_{j=1}^N|v_j(0)|^2$, which is conserved in both
+motions. If we expand the product of $1+(e^{a(1+|v_j|^2)}-1)$ over the particles and use the
+initial bound \cite[(2.3)]{O}, we obtain for small fixed $a>0$
+\begin{equation}\label{kin:exp}
+ \E e^{aY}\le \exp\left(\mu\int f_0(z)(e^{a(1+|v|^2)}-1)\,\dd z\right).
+\end{equation}
+Since $V_j^2\le Y$, all but an exponentially small part of the measures in
+\eqref{kin:bounds} lives on speeds $V_j\le C_0\sqrt\mu$.
+
+\begin{proof}[Proof of Lemma~\ref{kin:mark}: the main step]
+\emph{Collision histories.}
+The expansion of \cite[\S\S4--5]{O} writes $c_r^\eps$, up to an error
+$O(\mu^{1-r}\eps^A)$, as a sum over connected \emph{collision histories} of finitely many
+particles. A history prescribes which particles meet, in which order and in which slab,
+and whether they scatter or pass through each other at each contact. Some pairs may already be close at
+time zero; we call this an initial link. A contact is a \emph{merger} if it connects
+two groups of particles that were not connected before, and a \emph{recollision}
+if the two particles already belong to the same group.
+
+By \cite[Lemma 5.2]{O} the following quantities are independent coordinates of a history:
+the velocities $v_j^0$ with which the particles enter, one common translation, the
+difference $y_{jk}=x_j(0)-x_k(0)$ for each initial link, in a ball of radius $R\eps$ with
+fixed $R\ge1$, and for each merger its time $t_\ell$ and its direction, with the weight
+\cite[(5.7)]{O} of incoming flux. A recollision has no coordinate. Everything about the
+two particles is already determined by the earlier steps: their straight flights either
+meet at distance $\eps$ or they do not.
+
+\emph{The common shift.}
+Appendix~\ref{app:hist} reduces the lemma to histories of bounded complexity, in which one
+contact is marked and has to happen in $I$. We fix the graph of the history, the order of the
+contacts, the velocities $v_j^0$ with total energy
+$E_0=\sum_j|v_j^0|^2\le P$, where $P\ge1$, and the directions at the mergers. We
+integrate over the common translation first. As in \cite[Lemma 5.4]{O}, this leaves
+a bound $C^me^{-cE_0}$ for $m$ particles that does not depend on the relative positions. Let $a_i$ be
+the number of mergers in slab $i$, and let $p$ be the number of initial links. The
+remaining coordinates form a convex set $\mathcal D$, the product of ordered time
+simplexes of dimensions $a_i$ and side $\tau$ and of $p$ balls.
+
+We now move all mergers by the same time $s$ and correct the initial positions so that
+nothing else changes, as in \cite[\S4, (4.6)]{Kang}:
+\begin{equation}\label{kin:shift}
+ t_\ell\longmapsto t_\ell+s\quad\text{at every merger},\qquad
+ y_{jk}\longmapsto y_{jk}-s(v_j^0-v_k^0)\quad\text{at every initial link}.
+\end{equation}
+Let $b_*$ be the constant direction of this motion in $\mathcal D$. Either the marked contact is itself a merger, or a merger or an initial link comes
+before it, and so $b_*\ne0$ for almost all velocities.
+
+We claim that along each line in the direction $b_*$ the weights of all mergers are constant,
+and the time of the marked contact increases at unit speed in $s$, even if it is a
+recollision. Each straight piece of the history is an affine flight $x+tv$, and the shift
+replaces $x$ by $x-sv$. The new flight is at time $t+s$ where the old one was at time
+$t$, so all contacts, scatterings, and directions are the same as before, only later by $s$. A straight relative flight enters the sphere of
+radius $\eps$ at most once, so the recollision is the same one as well. Lemma~\ref{app:formal} carries this out, contact by contact.
+
+By this claim, the values of $s$ for which the marked contact lies in $I$ form a set of
+length at most $h$ on each line in the direction $b_*$; see Figure~\ref{kin:fig}(b). The computed times need not increase along the history,
+but this does not matter, because we use the shifted histories only for an upper bound; see Appendix~\ref{app:entrance}.
+
+\emph{The integral along the lines.}
+Each point of $\mathcal D$ has the form $z_0+s b_*$, where $z_0$ is the point at which
+the line enters $\mathcal D$. The integral over $s$ gives at most $h$ times the weights, and
+the integral over the entrance points $z_0$ remains. Appendix~\ref{app:entrance} computes it: relative to the volume of $\mathcal D$ it is a sum, with
+a term $1/\tau$ for each merger and a term of order $|v_j^0-v_k^0|/\eps$ for each initial link. The large factor $\eps^{-1}$ is present only if
+the history has an initial link, and the small probability of this link pays for it. In total the restriction to $I$
+multiplies the bound by $h$, by a polynomial in the number of particles, and by a power of the velocities that the Gaussian weights absorb.
+Appendix~\ref{app:hist} shows that the sum over all histories still converges, and this proves \eqref{kin:bounds}.
+\end{proof}
+
+\subsection{From records to paths}
+
+\begin{proof}[Proof of Theorem~\ref{kin:main}]
+Let $X^\eps$ be the centered and normalized process of the pasted dynamics. By Sobolev embedding, a point mass depends on its position in a bounded and Lipschitz way in
+the negative spaces that we use. Consequently
+\begin{equation}\label{kin:osc}
+ \sup_{u\le t\le w}\|\Psi(z(t))-\Psi(z(u))\|_{\mathcal H}
+ \le G_I:=C(1+V)^3(h+B_I).
+\end{equation}
+If $B_I=0$, this is free flight. If $B_I=1$, we bound both terms by the weight of
+the maximum speed, which also covers fast pieces of the path between two collisions.
+
+\emph{Moments of increments.}
+Let $g$ be a scalar function of a record with $|g|\le G_I$. For $1\le k\le4$ the ordinary
+cumulant of its unnormalized sum is
+\begin{equation}\label{kin:partitions}
+ \operatorname{cum}_k\left(\sum_j g_j\right)=
+ \sum_{\pi}\mu^{|\pi|}\int\prod_{D\in\pi}g_D^{|D|}
+       \,\dd c_{|\pi|}^\eps ,
+\end{equation}
+where $\pi$ runs through the partitions of $\{1,\dots,k\}$ and each block $D$ receives
+the record of one particle. To see this, expand the moments according to which labels
+coincide and invert over partitions. Let $h\ge c_0/\mu$ with a
+fixed $c_0>0$. In each term we keep one factor $h+B_I$ and bound the others by
+powers of the speeds. Lemma~\ref{kin:mark} with $A>2$ then shows that each term is
+at most $C\mu h$ in absolute value. The fourth moment of a centered sum consists of a fourth cumulant and products of two second cumulants. We divide by
+$\mu^2$ and use the norm of $\mathcal H$ in place of the scalar function, as explained in Appendix~\ref{app:tight}. This gives
+\begin{equation}\label{kin:fourth}
+ \E\|X^\eps_w-X^\eps_u\|_{\mathcal H}^4
+ \le C\mu^{-2}\big(\mu h+(\mu h)^2\big)\le C' h^2
+ \quad (h\ge c_0/\mu).
+\end{equation}
+
+\emph{Tightness and identification.}
+Up to a uniformly small error, the paths agree with their linear interpolation on a grid of
+spacing about $1/\mu$, and by \eqref{kin:fourth} and Kolmogorov's criterion the interpolants are equicontinuous in probability. At a fixed time, the
+part of $X^\eps_t$ outside a finite-dimensional subspace of $\mathcal H$ is small in mean square, uniformly in small $\eps$, and
+the second moments of $X^\eps_t$ are bounded. By the theorem of Arzel\`a and Ascoli the processes are tight in $D([0,T],\mathcal H)$, and all
+limits are continuous. The convergence at
+finitely many times in \cite{O}, which we extend from compactly supported tests to
+the tests \eqref{kin:tests}, identifies the limit. Appendix~\ref{app:tight} contains the details.
+
+\emph{Return to the true motion.}
+The pasted and the true motion disagree with probability $O(\eps^{1+\eta})$ for some $\eta>0$ \cite[Proposition 7.1]{O}. Appendix~\ref{app:tight} shows that this
+probability is so small that even the exact means of the two normalized sums differ by $o(1)$. So the theorem holds for the
+true motion of the hard spheres.
+\end{proof}
+\section{The collision operator, viscosity, and heat conduction}\label{op:sec}
+
+The equations \eqref{int:LL} contain two numbers, the viscosity $\nu$ and the heat diffusivity $D$, and in this section we find them in the collisions.
+Near equilibrium, collisions act on a small disturbance through one linear operator. Its
+inverse determines $\nu$, $D$, and later also the noise. Let
+$M(v)=(2\pi)^{-3/2}\exp(-|v|^2/2)$ be the unit Maxwellian and $\ang{h}=\int h(v)M(v)\,\dd v$. Write
+\[
+ e=\frac{|v|^2-5}{2},\qquad c=\ang{e^2}=\frac52,\qquad
+ A=v\otimes v-\tfrac13 |v|^2 I,\qquad J=ve .
+\]
+With $3$ in place of $5$ the function $e$ would have mean zero. We take $5$ because then $\ang{v_i v_j e}=0$: a disturbance $M(1+\kap\theta e)$ is hotter
+where it is thinner, at constant pressure, and it does not start a sound wave. Note that $\ang{e}=-1$, and that $c$ is the heat capacity
+at constant pressure from the introduction. Define
+\[
+ Lh=-\int B M_* \Delta h\,\dd v_*\,\dd\omega,\qquad
+ \lambda(v)=\pi\int|v-v_*|M_*\,\dd v_*,\qquad L=\lambda-K .
+\]
+Let $P$ be the projection in $L^2(M\,\dd v)$ onto the conserved quantities
+$\mathcal N=\operatorname{span}\{1,v_1,v_2,v_3,e\}$, and let $Q=I-P$. We write $L^2(W)$ for $L^2(W\,\dd v)$, and we include the
+integral over $x$ when the functions depend on $x$. The components of $A$ and $J$ are orthogonal to
+$\mathcal N$. On the orthogonal complement of $\mathcal N$ we may invert $L$ and define
+\begin{equation}\label{op:coeff}
+ \nu=\frac1{10}\ang{A:L^{-1}A},\qquad D=\frac1{3c}\ang{J\cdot L^{-1}J}.
+\end{equation}
+These are the viscosity and the heat diffusivity. The Cauchy--Schwarz inequality for the form of $L$ gives
+$\ang{A:L^{-1}A}\ge\ang{A:A}^2/\ang{A:LA}$, and the same for $J$. Here $\ang{A:A}=10$, $\ang{J\cdot J}=\frac{15}2$,
+$\ang{A:LA}=32\sqrt\pi$, and $\ang{J\cdot LJ}=16\sqrt\pi$, so
+\[
+ \nu\ge\frac{5}{16\sqrt\pi}=0.176\dots,\qquad D\ge\frac{15}{32\sqrt\pi}=0.264\dots .
+\]
+The right-hand sides are the classical first approximations of the two numbers.
+The following lemma collects classical facts; see \cite{BM} for the gap with an explicit constant. We also need them with the weights $M^b$, because in Section~\ref{flu:section} the density of the
+moving gas is bounded by a multiple of $\sqrt M$ but not of $M$. Therefore we give a proof in Appendix~\ref{app:op}.
+
+\begin{lemma}\label{op:lem}
+The collision frequency is comparable to $m(v)=(1+|v|^2)^{1/2}$.
+For $0<b<2$, $K$ is compact on $L^2(M^b)$.
+On $L^2(M)$, $L$ is self-adjoint on the domain $\lambda h\in L^2(M)$, with
+\[
+ \ang{h L k}=\tfrac14\int B M M_* \Delta h\,\Delta k\,\dd v\,\dd v_*\,\dd\omega,
+ \qquad \ang{h Lh}\ge c_0\ang{\lambda|Qh|^2},\quad c_0>0.
+\]
+For $0<b\le1$, $(L+P)^{-1}$ maps $L^2(M^b)$ boundedly into the domain
+$\lambda h\in L^2(M^b)$. The coefficients in \eqref{op:coeff} are strictly positive, and
+\begin{align}
+ \ang{A_{ij}L^{-1}A_{kl}}&=\nu(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}
+                         -\tfrac23\delta_{ij}\delta_{kl}),\label{op:iso}\\
+ \ang{J_iL^{-1}J_j}&=cD\delta_{ij},\qquad \ang{A_{ij}L^{-1}J_k}=0.\nonumber
+\end{align}
+\end{lemma}
+
+The proof uses the explicit kernel of $K$. After conjugation by $M^{b/2}$ it is, with $r=|v-w|$ and $n=(v-w)/r$,
+\begin{equation}\label{op:kernel}
+ \frac{2}{\sqrt{2\pi}\,r}
+ \exp\left(-\frac{b(v\cdot n)^2+(2-b)(w\cdot n)^2}{4}\right)
+ -\pi r\,M^{b/2}(v) M^{1-b/2}(w).
+\end{equation}
+\section{The moving background}\label{bg:sec}
+
+Theorem~\ref{kin:main} describes the fluctuations around any regular solution of the Boltzmann equation. To reach the equations
+of a fluid, we need a solution that stays close to a given fluid flow as $\kap\to0$. We construct it in this section. Write
+$\mathcal C(F,F)=\int B(F'F_*'-FF_*)\,\dd v_*\,\dd\omega$,
+with symmetric polarization for two different arguments. In the units of the fluid the Boltzmann equation is
+\begin{equation}\label{bg:bolt}
+ \partial_t F+\kap^{-1}v\cdot\nabla F=\kap^{-2}\mathcal C(F,F).
+\end{equation}
+Let $u_0$ be a vector field and $\theta_0$ a function in $C_c^\infty(\R^3)$ with
+$\nabla\cdot u_0=0$. They are the initial velocity and the initial temperature
+disturbance of the fluid. Take any closed finite interval $[0,T]$ on which the equations
+\begin{equation}\label{bg:NSF}
+ \partial_t u+u\cdot\nabla u+\nabla p=\nu\Delta u,\quad \nabla\cdot u=0,
+ \qquad \partial_t\theta+u\cdot\nabla\theta=D\Delta\theta
+\end{equation}
+have a smooth solution with these data. We use the strong solution, which is bounded in
+the spatial Sobolev norms of all finite orders, and the pressure $p$ is given by the double Riesz transform of
+$u\otimes u$. Write $a=u\cdot v+\theta e$ and $a_0=a(0)$. The density $M(1+\kap a_0)$ would be natural initial data, but it can be negative at
+large velocities. We therefore add half of the square and take
+\begin{equation}\label{bg:data}
+ F_{\kap,0}=M(1+\kap a_0+\tfrac12\kap^2a_0^2)>0.
+\end{equation}
+
+\begin{theorem}\label{bg:thm}
+For all sufficiently small $\kap>0$, \eqref{bg:bolt} with \eqref{bg:data}
+has a nonnegative classical solution on $[0,T]$ of the form
+$F_\kap=M+\kap\sqrt M\,g_\kap$. For any fixed integer $s\ge 5$, taking $\kap$
+small depending on~$s$,
+\begin{equation}\label{bg:strong}
+ \sup_{t\le T,v} m(v)^4
+ \norm{g_\kap(t,\cdot,v)-\sqrt M(v)a(t,\cdot,v)}_{H^s_x}\le C_{T,s}\kap .
+\end{equation}
+Moreover $m^4 g_\kap$ belongs to $C([0,T],C_0(\R^3_v,H^s_x))$.
+\end{theorem}
+
+Results of this kind have a long history. For the Navier--Stokes equations on the torus, at constant density and temperature,
+De Masi, Esposito, and Lebowitz \cite{DEL} proved an error of order $\kap^2$ for the density $F_\kap$, which is the order $\kap$ in
+\eqref{bg:strong}, as long as the solution of the fluid equations is smooth. Guo \cite{Guo} justified expansions of every order in $\kap$ on the torus, for small data and for all times.
+In the whole space, Gallagher and Tristani \cite[Theorem~1 and Remarks~1.1--1.4]{GT} proved existence on the whole interval of
+the fluid solution, convergence in norms of this type, and nonnegativity. For smooth data they
+mention the rate $\kap^{1/2}$ and add that it is probably not optimal. We need the rate
+$\kap$ in the whole space, because the error \eqref{flu:rate} of the fluctuations is almost of this order. We obtain it from a second-order
+expansion, and this proof also keeps track of the velocity weights and of the constants.
+
+\begin{proof}[Proof of Theorem~\ref{bg:thm}]
+Set $\Gamma(f,g)=M^{-1/2}\mathcal C(\sqrt M f,\sqrt M g)$ and
+$\mathcal L f=\sqrt M L(f/\sqrt M)$. For $g=(F-M)/(\kap\sqrt M)$ the equation becomes
+\begin{equation}\label{bg:pert}
+ \partial_t g+\kap^{-1}v\cdot\nabla g+\kap^{-2}\mathcal L g
+   =\kap^{-1}\Gamma(g,g).
+\end{equation}
+Let $X=L^2_v H^s_x$ and $X_\lambda=L^2(\lambda\,\dd v;H^s_x)$, and let
+$Y=\{f:m^4 f\in C_0(\R^3_v,H^s_x)\}$ with its supremum norm.
+Let $\mathcal Q$ be $Q$ conjugated by $\sqrt M$, and $\mathcal K=\lambda-\mathcal L$.
+Appendix~\ref{app:bg} proves the following estimates, with constants that do not depend on $\kap$. We have
+$\mathcal Q\Gamma(f,g)=\Gamma(f,g)$, and
+\begin{align}
+ \norm{\lambda^{-1/2}\Gamma(f,g)}_X
+   &\le C\big(\norm f_X\norm g_{X_\lambda}+\norm g_X\norm f_{X_\lambda}\big),\label{bg:gamma}\\
+ \norm{\lambda^{-1}\Gamma(f,g)}_Y &\le C\norm f_Y\norm g_Y,\nonumber\\
+ \norm{\lambda^{-1}\mathcal K f}_Y
+ &\le C_\delta\norm f_X+\delta\norm f_Y\quad(\delta>0).\label{bg:Y}
+\end{align}
+It also shows that the solution exists in $Y$ and obeys the energy identities as long as its norm in $Y$ stays
+bounded, and that it is nonnegative.
+
+\paragraph{The approximate solution.}
+We look for a second-order correction $b$ such that $\sqrt M(a+\kap b)$ solves \eqref{bg:pert} up to order
+one. It must balance the terms of order $\kap^{-1}$, which are the free transport of $a$ and the quadratic collision
+term at $a$, and it must adjust the pressure. Moreover, where the temperature changes in time, the density changes as well, and a mass flux must supply this
+change. The velocity $u$ cannot do it, since it is divergence-free, so $b$ contains an additional flux $d$. Let
+\begin{align*}
+ d&=D\nabla\theta-(I-\leray)(u\theta),\qquad \nabla\cdot d=\partial_t\theta,\\
+ b&=\tfrac12a^2-L^{-1}(v\cdot\nabla a)+d\cdot v+
+             p-\tfrac12|u|^2-\tfrac c2\theta^2,\qquad
+ g^{\rm app}=\sqrt M(a+\kap b).
+\end{align*}
+Here $v\cdot\nabla a=A:\nabla u+J\cdot\nabla\theta$ is orthogonal to $\mathcal N$, so that $L^{-1}$ applies. The first term of $b$ balances the quadratic collisions, the second the free transport, and the last three
+adjust the pressure.
+
+We check the orders. Since $a+a_*=a'+a_*'$, the quadratic collision term at $a$ equals $L(a^2/2)$ in the variable
+relative to $M$. With the choice of $b$ this cancels everything of order $\kap^{-1}$ in \eqref{bg:pert}. At order one the part in $\mathcal N$ vanishes if
+$P(\partial_t a+v\cdot\nabla b)=0$, and this is where the fluid equations enter. The fluxes of $b$ are
+\begin{align*}
+ \ang{vb}&=d,\qquad
+ \ang{v\otimes v\,b}=u\otimes u+p I-\nu(\nabla u+\nabla u^{\mathsf T}),\\
+ \ang{J b}&=c(u\theta-D\nabla\theta).
+\end{align*}
+They follow from \eqref{op:iso} and from the Gaussian identities
+$\ang{v_i v_j e^2}=c\delta_{ij}$ and
+$\ang{v_i v_j (u\cdot v)^2}=|u|^2\delta_{ij}+2u_i u_j$. The time derivatives, tested
+against $1,v,e$, give $-\partial_t\theta$, $\partial_t u$, and $c\,\partial_t\theta$. The three conditions are therefore
+$\nabla\cdot d=\partial_t\theta$ and the two evolution equations in \eqref{bg:NSF}. So the Navier--Stokes--Fourier equations are
+exactly the condition that makes the second-order expansion possible.
+
+The remaining error of $g^{\rm app}$ in \eqref{bg:pert} is $E_0+\kap E_1$, where
+\[
+ E_0=\sqrt M(\partial_t a+v\cdot\nabla b)-2\Gamma(\sqrt M a,\sqrt M b),\qquad \mathcal Q E_0=E_0,
+\]
+and $\sup_t(\norm{E_i}_X+\norm{\lambda^{-1}E_i}_Y)\le C$; see Appendix~\ref{app:error}. 
+
+\paragraph{The error.}
+The difference $r=g-g^{\rm app}$ is of order $\kap$ at time zero and satisfies
+\[
+ \partial_t r+\kap^{-1}v\cdot\nabla r+\kap^{-2}\mathcal L r
+ =\kap^{-1}\big(2\Gamma(g^{\rm app},r)+\Gamma(r,r)\big)-(E_0+\kap E_1).
+\]
+The source $E_0$ is orthogonal
+to $\mathcal N$, so in the energy estimate it meets only the part $\mathcal Qr$, which the collisions damp at the rate $\kap^{-2}$. Its contribution to
+$\norm r_X^2$ is therefore $O(\kap^2)$, although $E_0$ itself is not small. Appendix~\ref{app:error} carries this out and gives $\norm r_X+\norm r_Y=O(\kap)$.
+So the solution continues through
+$T$ and satisfies \eqref{bg:strong}. Nonnegativity and classical regularity follow from
+Lemma~\ref{app:gauss} in Appendix~\ref{app:bg}.
+\end{proof}
+\section{From a finite cloud to the whole space}\label{vol:sec}
+
+Theorem~\ref{kin:main} concerns a density $f_0$ with integral one, so the gas has a finite number of particles, while
+the fluid fills the whole space. We therefore start with a large cloud and let its radius grow.
+
+Fix $\kap$ as in Theorem~\ref{bg:thm}. Let $\rho$ be a smooth function between zero and one that equals
+one on the unit ball and zero outside the ball of radius two, and set $\rho_R(x)=\rho(x/R)$.
+Balls of diameter $d$ have the initial grand-canonical weight
+\begin{equation}\label{vol:law}
+ \frac{\eta^N}{N!}\mathbf 1_{\{\text{no overlaps}\}}
+ \prod_{j=1}^N F_{\kap,R,0}(x_j,v_j)\,\dd x_j\,\dd v_j,\qquad
+ F_{\kap,R,0}=\rho_R F_{\kap,0},\qquad \eta=\frac1{\kap d^2},
+\end{equation}
+divided by its total mass. (We write $d$ and not $\eps$, because the units of length differ from those of
+Section~\ref{kin:sec}.) The balls follow the Newtonian motion up to the physical time $t/\kap$.
+Write $Z_t^{d,R,\kap}(h)$ for the sum of the observations $h$ at that time,
+minus its exact expectation, divided by $\sqrt\eta$.
+
+\begin{proposition}\label{vol:prop}
+First let $d\downarrow0$ at fixed sufficiently large $R$, then let $R\to\infty$.
+For any finite list of tests $v\cdot w+e\phi/c$ with smooth $w,\phi$ in every
+spatial $L^2$ Sobolev space, the processes converge in law in $D([0,T])$
+jointly to continuous centered Gaussian processes $Z_t^\kap(h)$.
+The same holds with arbitrary coefficients of $1,v,|v|^2$ in that spatial class.
+The limiting covariance is the mild covariance of the linear fluctuating
+equation about $F_\kap$, given explicitly below.
+\end{proposition}
+\begin{proof}
+\emph{The mean density of the cloud.}
+Let $F_{\kap,R}$ be the solution of \eqref{bg:bolt} with initial value $F_{\kap,R,0}$. By
+Appendix~\ref{app:cloud} it exists through $T$ for all large $R$, it has a Gaussian bound in the velocity,
+and it converges locally to $F_\kap$ as $R\to\infty$.
+
+\emph{The limit $d\to0$.}
+In suitable units of length and time the finite cloud is the gas of Section~\ref{kin:sec}. Appendix~\ref{app:cloud} rescales
+$F_{\kap,R}$ to a regular solution of the Boltzmann equation there whose initial value has integral one, and the law
+\eqref{vol:law} becomes \eqref{kin:law}. So Theorem~\ref{kin:main} applies.
+
+\emph{The covariance.}
+For $G=F_{\kap,R}$ or $F_\kap$, let $\mathcal U_G(r,t)$ be the backward evolution
+with terminal time $t$ that is generated by
+\[
+ \mathcal A_{G,r}h=\kap^{-1} v\cdot\nabla_x h+
+ \kap^{-2}\int B G_{r,*}\Delta h\,\dd v_*\dd\omega ,
+\]
+and write $h_{r,t}=\mathcal U_G(r,t)h$. The observation of $h$ at time $t$ is thus carried back to the earlier time $r$.
+For the finite cloud we insert the change of units into \cite[(2.23)]{O} and obtain
+\begin{align}
+ \E Z_t^G(h)Z_s^G(k)
+ &=\int G_0 h_{0,t} k_{0,s}\,\dd x\dd v+
+ \int_0^{t\wedge s} C_{G,r}(h_{r,t},k_{r,s})\,\dd r,\label{vol:cov}\\
+ C_{G,r}(h,k)&=\frac1{2\kap^2}\int B G_r G_{r,*}\Delta h\,\Delta k\,
+ \dd x\dd v\dd v_*\dd\omega .\nonumber
+\end{align}
+The first term is the contribution of the initial state, and the
+second is the noise that the collisions have produced since then.
+
+The same formula defines the infinite-volume field $Z^\kap=Z^{F_\kap}$. We take two independent isonormal Gaussian
+processes and apply the first to $\sqrt{G_0}\,h_{0,t}$ and the second to
+\[
+ \mathbf 1_{\{r<t\}}\,(B G_r G_{r,*}/2)^{1/2}\,\Delta h_{r,t}/\kap .
+\]
+
+\emph{The volume limit.}
+The fields for all $R$ are built from the same two Gaussian processes, so it is enough that the two integrands converge in $L^2$ as $R\to\infty$, and
+Appendix~\ref{app:volume} shows this. We obtain convergence of the
+joint laws at finitely many times, with variances that are bounded in terms of the initial test norm uniformly
+in $R$. It also proves the weak equation \eqref{app:weak} for smooth tests that do not depend on time. The tests of the proposition are combinations of conserved quantities. For them $\Delta h=0$, so the noise vanishes and only the
+transport term remains. Their increments are therefore at most $C_\kap|t-s|$ in root mean square, times the
+sum of the $H^1$ norms of the coefficients, uniformly in $R$. For Gaussian variables this also bounds the fourth moments, and we
+obtain continuous versions and tightness.
+\end{proof}
+
+The volume limit also holds for the paths of the projected momentum and temperature in the
+negative Hermite norm of Theorem~\ref{flu:main} below. For $d\to0$ this follows because
+projection and pairing are continuous from the five components in $H^{-3}$ into
+that space. For $R\to\infty$ the uniform bounds on variances and increments give the same
+summable estimate of the tail that we use in the proof of Theorem~\ref{flu:main}.
+\section{From the kinetic to the fluid fluctuations}\label{flu:section}
+
+The kinetic field $Z^\kap$ is now a Gaussian process with an explicit covariance, and we let the Knudsen number
+tend to zero. Write $T_v=v\cdot\nabla_x$, $\varpi=\sqrt M$ and
+\[
+ H(w,\phi)=v\cdot w+e\phi/c,\qquad
+ B_g h=\int B\,\varpi_* g_*\,\Delta h\,\dd v_*\dd\omega .
+\]
+The function $H(w,\phi)$ observes momentum with the weight $w$ and temperature with the weight $\phi$. Since $e/c=(|v|^2-5)/5$, this is the temperature at constant
+pressure from the introduction. The factor $1/c$ makes $H$ dual to the
+hydrodynamic variables:
+$\ang{(v\cdot b+e\sigma)H(w,\phi)}=b\cdot w+\sigma\phi$ for vectors $b$ and numbers $\sigma$. We use the background and the regularity of
+Theorem~\ref{bg:thm}, in particular
+\begin{equation}\label{flu:bg}
+ F_\kap=M+\kap \varpi g_\kap\geq 0,\qquad
+ g_\kap\longrightarrow \varpi a,\qquad a=v\cdot u+e\theta ,
+\end{equation}
+uniformly on $[0,T]\times\R^6$ with weight $(1+|v|)^4$,
+together with its first spatial derivatives, with error $O(\kap)$.
+
+To measure whole fields we use the scalar orthonormal Hermite basis $(\psi_j)_{j\in\mathbb N_0^3}$
+on $\R^3$. For a four-component field $Y$ let $Y_j$ denote its four
+coefficients at $\psi_j$. We use the Hilbert space $\mathcal H_{-10}$
+with squared norm
+\begin{equation}\label{flu:norm}
+ \|Y\|_{-10}^2=\sum_j(1+|j|)^{-10}|Y_j|^2,\qquad |j|=j_1+j_2+j_3 .
+\end{equation}
+It embeds continuously into the tempered distributions, since the coefficients of Schwartz functions decay
+rapidly. Our estimates for a single Hermite function grow like a power of $|j|$, and the weight $(1+|j|)^{-10}$ is small enough to sum them.
+
+\begin{theorem}\label{flu:main}
+For the whole-space Gaussian kinetic fields $Z^\kap$ above, set
+\[
+ U^\kap_t(w)+\Theta^\kap_t(\phi)=Z^\kap_t\big(H(\leray w,\phi)\big).
+\]
+Then $Y^\kap=(U^\kap,\Theta^\kap)$ converges in law in
+$C([0,T],\mathcal H_{-10})$ as $\kap\downarrow0$, hence jointly on any
+finite list of Schwartz tests. The limit $Y=(U,\Theta)$ is the centered
+Gaussian solution of
+\begin{align}
+ \dd U&=\{\nu\Delta_x U-\leray[(u\cdot\nabla)U+(U\cdot\nabla)u]\}\,\dd t
+       +\leray\,\nabla\cdot\dd\mathcal S,\qquad \nabla\cdot U=0,\label{flu:NS}\\
+ \dd\Theta&=\{D\Delta_x\Theta-u\cdot\nabla\Theta-U\cdot\nabla\theta\}\,\dd t
+       +\nabla\cdot\dd\mathcal J .\label{flu:heat}
+\end{align}
+The initial fields are independent spatial white noises of intensities $1$
+and $1/c$, with the first projected by $\leray$. They are independent of
+the two mutually independent space-time white noises with covariance
+densities
+\begin{align*}
+ \mathcal S_{ij},\mathcal S_{kl}&:\quad
+ 2\nu(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}
+                 -\tfrac23\delta_{ij}\delta_{kl}),\\
+ \mathcal J_i,\mathcal J_j&:\quad (2D/c)\delta_{ij}.
+\end{align*}
+The equations are understood by backward evolution on smooth Sobolev tests
+as specified below. The stress displayed here is a symmetric trace-free
+realization of the momentum noise. For $T>0$ and sufficiently small $\kap$,
+the optimal coupling error satisfies
+\begin{equation}\label{flu:rate}
+ c_T\kap\sqrt{\log(1/\kap)}\ \le\
+ \inf_{\rm couplings}\left(\E\sup_{t\le T}
+ \|Y^\kap_t-Y_t\|_{-10}^2\right)^{1/2}
+ \ \le\ C_T\kap\sqrt{\log(1/\kap)}
+\end{equation}
+with $c_T>0$. The infimum includes couplings that are not jointly Gaussian.
+\end{theorem}
+
+The covariance of the two noises does not contain $(u,\theta)$: around the moving flow they have the same strength as at equilibrium. The
+experiment \cite{Takacs} came to this conclusion for a liquid with a temperature gradient.
+
+The rate compares the two Gaussian fields, after the limits of low density and large volume. It says nothing about the speed at which the particles
+approach these fields. The proof of the lower bound shows that
+it holds already for the mean of the supremum and not only for its mean square. At equilibrium the variance of
+$\Theta(\phi)$ is $2/5$ for a test $\phi$ of unit $L^2$ norm, and the intensity of the heat flux is $4D/5$, in agreement with
+\cite[(1.19)--(1.21)]{BGSSfluid}.
+
+\paragraph{How the proof works.}
+We let the observation evolve backwards in time instead of the field forwards. Suppose that we observe momentum and
+temperature at time $t$ through $h_0=H(w,\phi)$. Going back in time, the free flight turns $h_0$ into a function that is no longer
+conserved in collisions, and fast collisions damp this part. What survives is a small correction,
+\[
+ h_0+\kap\chi+\cdots,\qquad \chi=L^{-1}(v\cdot\nabla_x h_0) .
+\]
+Conserved quantities do not change in a collision, so collisions create noise only through the correction $\kap\chi$. Its strength is
+the quadratic form of $L$ at $\chi$, and by \eqref{op:coeff} this is given by $\nu$ and $D$. The same function $\chi$ also produces the
+viscous and the thermal damping of $h_0$. In this way one operator fixes both friction and noise.
+
+A moving background changes the collision operator by a term of order $\kap^{-1}$. Applied to $h_0$ this term vanishes. Applied to
+$\kap\chi$ it gives exactly the terms with $u$ and $\theta$ in \eqref{flu:NS} and \eqref{flu:heat}.
+
+\subsection{An estimate in two velocity weights}
+We need an energy estimate for the backward equation that is uniform in $\kap$. In words, it says the following. Collisions damp the
+nonconserved part $Qh$ at the rate $\kap^{-2}$, also around the moving flow, with
+constants that do not depend on $\kap$. A source
+in the range of $P$ enters the solution at its full size, while a source orthogonal to the conserved quantities enters with the additional factor $\kap$. This second
+fact makes the comparison in Section~\ref{flu:cov} work.
+
+Two weights in the velocity occur. With the Maxwellian weight
+$M$ the operator $L$ is symmetric and free transport preserves the norm. The noise, however, involves
+the density $F_\kap$ of the moving gas, which we can bound by a multiple of $\sqrt M$ but not of $M$. We therefore also control the nonconserved part $Qh$ with the larger weight $\sqrt M$. There the projection does not commute
+with transport, and the resulting terms cost one spatial derivative, which the first energy supplies.
+
+For $W=M,\varpi$ let $H_W=L^2(W\,\dd x\dd v)$,
+$V_W=L^2(\lambda W\,\dd x\dd v)$ and $V_W'=L^2(W\,\dd x\dd v/\lambda)$,
+with pivot $H_W$. Spatial Sobolev superscripts, as in $V_W^1$, include all
+spatial derivatives through the indicated order. Use
+\[
+ \mathcal E(h)=\|h\|_{H_M^1}^2+\delta\|Qh\|_{H_\varpi}^2,\qquad
+ \mathcal D(h)=\|Qh\|_{V_M^1}^2+\delta\|Qh\|_{V_\varpi}^2
+\]
+for a fixed small $\delta>0$. In particular $\mathcal E$ controls the full
+$H_\varpi$ norm, since the range of $P$ consists of polynomials in the velocity.
+Write $\mathsf X$ for the space with squared norm $\mathcal E$.
+The backward generator and the instantaneous bracket of the noise are
+\begin{align}
+ \mathcal A^\kap_s&=\kap^{-1}(T_v+B_{g_\kap(s)})-\kap^{-2}L,\label{flu:gen}\\
+ C^\kap_s(h,k)&=\frac1{2\kap^2}
+       \int B F_\kap F_{\kap,*}\,\Delta h\,\Delta k\,\dd x\dd v\dd v_*\dd\omega.
+       \label{flu:noise}
+\end{align}
+
+\begin{lemma}\label{flu:energy}
+For $0<t\le T$, let $-(\partial_s+\mathcal A^\kap_s)h=R$ on $[0,t]$
+with terminal value $h_t$. For sufficiently small $\kap$,
+\begin{align}
+ \sup_{0\le s\le t}\mathcal E(h_s)+
+ \kap^{-2}\int_0^t\mathcal D(h_s)\,\dd s
+ \le C_T\bigg[\mathcal E(h_t)
+ &+\int_0^t\|PR\|_{H_M^1}^2\,\dd s \notag\\[-2mm]
+ &+\kap^2\int_0^t \big(\|QR\|_{(V_M')^1}^2+
+                    \|QR\|_{V_\varpi'}^2\big)\,\dd s\bigg].\label{flu:est}
+\end{align}
+A unique energy solution exists for data with finite right-hand side,
+in $C_s\mathsf X$ with $\int_0^t\mathcal D(h_s)\,\dd s<\infty$.
+For $R=0$ denote it by $h_s=\mathcal U^\kap(s,t)h_t$. Then
+\begin{equation}\label{flu:variance}
+ C^\kap_s(h,h)\le C\kap^{-2}\|Qh\|_{V_\varpi}^2,\qquad
+ \sup_{t\le T}\E|Z^\kap_t(f)|^2\le C_T\mathcal E(f)
+\end{equation}
+for $h\in V_{\varpi}$ and $f\in\mathsf X$.
+\end{lemma}
+
+A reader who accepts this lemma may go on to Section~\ref{flu:back}.
+
+
+\begin{proof}
+Let $G=\sup_{x,v}(1+|v|)^4|g(x,v)|$. For either weight,
+\begin{equation}\label{flu:Bg}
+ B_gP=0,\quad
+ \|B_g h\|_{V_W'}\le CG\|Qh\|_{V_W},\qquad
+ \|B_g h\|_{H_W}\le CG\|\lambda Qh\|_{H_W},
+\end{equation}
+since collisions preserve the functions in $\mathcal N$. For $q=Qh$ and some $c_1>0$, Lemma~\ref{op:lem} gives
+\begin{equation}\label{flu:coer}
+ (Lq,q)_{H_M}\ge c_1\|q\|_{V_M}^2,\qquad
+ \operatorname{Re}(Lq,q)_{H_\varpi}\ge \tfrac12\|q\|_{V_\varpi}^2-C\|q\|_{H_M}^2 .
+\end{equation}
+Appendix~\ref{app:solve} proves these bounds and the bound on the bracket in \eqref{flu:variance}.
+
+Now we let time run backwards. In the $H_M^1$ energy the free transport contributes
+zero. By \eqref{flu:Bg} the perturbation contributes at most
+\[
+ C\kap^{-1}\|q\|_{V_M^1}\big(\|q\|_{V_M^1}+\|h\|_{H_M^1}\big).
+\]
+In the $H_\varpi$ energy of $q$ we use
+\[
+ QT_v h=T_v q+T_v Ph-PT_v h,\qquad
+ \|T_v Ph\|_{H_\varpi}+\|PT_v h\|_{H_\varpi}\le C\|\nabla_x h\|_{H_M}.
+\]
+Only the last two terms contribute, and they cost at most
+$C\kap^{-1}\|q\|_{V_\varpi}\|\nabla_x h\|_{H_M}$. This is where the spatial derivative in the first energy is needed.
+Also $Q$ is bounded on $V_\varpi'$, so the perturbation costs at most
+$C\kap^{-1}\|q\|_{V_\varpi}^2$. We choose $\delta$ so small that the first dissipation absorbs the
+negative term in \eqref{flu:coer}. Then we take
+$\kap$ small and use Young's inequality. The part $PR$ of the source pairs only
+with $Ph$ in the $M$ energy, and $QR$ pairs with $q$ in
+both energies. Gronwall's inequality gives \eqref{flu:est}.
+
+Appendix~\ref{app:solve} proves existence and uniqueness, justifies this calculation, and shows that for smooth compactly supported data the
+solution agrees with the evolution $\mathcal U_{F_\kap}$ of Section~\ref{vol:sec}. The first term of the covariance \eqref{vol:cov} is bounded by
+$C\|h_0\|_{H_\varpi}^2$. If we apply \eqref{flu:est} and the bound on the bracket to \eqref{vol:cov}, we obtain the variance bound in
+\eqref{flu:variance}, and by density the covariance formula extends to $\mathsf X$.
+\end{proof}
+
+\subsection{The observation, followed backwards}\label{flu:back}
+Fix a terminal time $t$ and terminal tests $(w_t,\phi_t)$ in every
+spatial $L^2$ Sobolev space with $\nabla\cdot w_t=0$. The limit equations for the observation are the backward equations on
+$[0,t]$
+\begin{align}
+ -\partial_s w&=\nu\Delta_x w+
+ \leray\{(u\cdot\nabla)w+(\nabla w)^{\mathsf T}u+\theta\nabla\phi\},
+       \label{flu:dualw}\\
+ -\partial_s\phi&=D\Delta_x\phi+u\cdot\nabla\phi ,\label{flu:dualphi}
+\end{align}
+with $(\nabla w)_{ij}=\partial_j w_i$. Since $\leray$ removes gradients,
+this is the adjoint of the drift in
+\eqref{flu:NS}--\eqref{flu:heat}. These equations have a unique solution that is
+bounded in every such Sobolev space. Indeed, in the integral equations with the heat kernel the
+first-order terms cost at most $C_j(t-s)^{-1/2}$ in $H^j_x$ for $j\ge1$, because the coefficients are smooth and $\leray$ is bounded. A
+contraction on short intervals and iteration suffice, and the equations then give the time derivatives that we need.
+We define the Gaussian solution in Theorem~\ref{flu:main} as follows: we test the
+initial fields with $(w_0,\phi_0)$ and add the independent stochastic
+integrals against $-\nabla w,-\nabla\phi$ on $[0,t]$. In this mild sense it is unique.
+
+Put $h_0(s)=H(w_s,\phi_s)$, the leading term at time $s$, and
+\[
+ T_v h_0=A:\nabla w+J\cdot\nabla\phi/c,\qquad
+ \chi=L^{-1}T_v h_0,\qquad P\chi=0.
+\]
+By Lemma~\ref{op:lem}, $\lambda\chi$ and all its spatial and time
+derivatives that we need belong uniformly to $H_\varpi$. More precisely, for
+$N_5=\|w_t\|_{H^5_x}+\|\phi_t\|_{H^5_x}$ and each $0<b\le1$,
+\begin{equation}\label{flu:smooth}
+ \sup_{s\le t}\sum_{j=0}^1\big(
+ \|\partial_s^j h_0\|_{H_{M^b}^{5-2j}}+
+ \|\lambda\partial_s^j\chi\|_{H_{M^b}^{4-2j}}\big)
+ \le C_{T,b} N_5 .
+\end{equation}
+This follows from the heat estimates of order five, the equations for
+the first time derivative, and the bound for the inverse in Lemma~\ref{op:lem}.
+
+\emph{The effect of the background.}
+Here the terms with $u$ and $\theta$ in the equations of the fluid arise. For every conserved quantity $r\in\mathcal N$ we have at each point $x$
+\begin{equation}\label{flu:flux}
+ \ang{r B_{\varpi a}\chi}=\ang{ra L\chi}.
+\end{equation}
+To see this, note that $(r+r_*)(a+a_*)$ does not change in a collision, so its integral against
+$BMM_*\Delta\chi$ vanishes when we reverse the collision. We expand the product and
+exchange the particles. For $r=v\cdot b+e\sigma$ and since $L\chi=T_vh_0$, this becomes
+\begin{equation}\label{flu:conv}
+ \ang{ra T_vh_0}
+ =(b\otimes u+u\otimes b):\nabla w
+        +(\theta b+\sigma u)\cdot\nabla\phi ,
+\end{equation}
+by the Gaussian fourth moments, $\ang{v_i v_j e^2}=c\delta_{ij}$,
+and $\nabla\cdot w=0$. These are the terms with the background in \eqref{flu:dualw} and \eqref{flu:dualphi}. For the damping we integrate by
+parts. For solenoidal $b$, \eqref{op:iso} gives
+\[
+ \int\ang{rT_v\chi}\,\dd x
+   =-\int\ang{(T_v r)\chi}\,\dd x
+   =\int(\nu b\cdot\Delta_x w+D\sigma\,\Delta_x\phi)\,\dd x .
+\]
+By \eqref{flu:dualw}--\eqref{flu:dualphi} the part of the error that is left in $\mathcal N$,
+\[
+ \mathcal R=P\big(\partial_s h_0+(T_v+B_{\varpi a})\chi\big),
+\]
+is therefore orthogonal to all $v\cdot b+e\sigma$ with $\nabla\cdot b=0$.
+
+\emph{Sound.}
+What remains in $\mathcal R$ belongs to pressure and compression. In the gas these modes are sound waves, which are faster than the
+diffusive time scale by a factor of $\kap^{-1}$, and a second small correction absorbs them. Let $\mathsf n=|v|^2/5$, which is
+orthogonal to $e$ and satisfies $\ang{v_iv_j\mathsf n}=\delta_{ij}$. The remaining error has the form
+\[
+ \mathcal R=\rho_1\,\mathsf n+v\cdot\nabla\rho_2 .
+\]
+For functions $\alpha$ and $\psi$ of $x$ we compute $PT_v(\alpha\,\mathsf n)=v\cdot\nabla\alpha$ and
+$PT_v(v\cdot\nabla\psi)=\tfrac53\,\mathsf n\,\Delta_x\psi$, so
+\[
+ p_{\rm ac}=-\rho_2\,\mathsf n-\tfrac35\,v\cdot\nabla\Delta_x^{-1}\rho_1
+ \qquad\text{solves}\qquad PT_v\,p_{\rm ac}=-\mathcal R .
+\]
+The number $\tfrac53$ is the square of the speed of sound in the gas. The solution involves one inverse derivative of $\mathcal R$, and we
+have to control it at low frequencies. Appendix~\ref{app:sound} shows that
+\[
+ \sup_{s\le t}\big(\|p_{\rm ac}\|_{H_\varpi^4}
+       +\|\partial_s p_{\rm ac}\|_{H_\varpi^2}\big)\le C_T N_5 .
+\]
+
+\subsection{Convergence of the covariance}\label{flu:cov}
+We compare the exact backward solution $h^\kap$ for the terminal test $h_0(t)$
+with $h_{\rm app}=h_0+\kap(\chi+p_{\rm ac})$. The singular terms cancel, because
+$L\chi=T_vh_0$ and $B_{g_\kap}P=0$. We obtain
+\begin{align*}
+ (\partial_s+\mathcal A^\kap_s)h_{\rm app}
+   &=\partial_s h_0+(T_v+B_{\varpi a})\chi+T_v p_{\rm ac} \\
+   &\quad+B_{g_\kap-\varpi a}\chi+\kap\partial_s(\chi+p_{\rm ac}).
+\end{align*}
+By the choice of $p_{\rm ac}$ the first line has no part in $\mathcal N$, and its $H_\varpi^1$ norm is at most $C_T N_5$.
+The second line has $H_\varpi^1$ norm at most $C_T\kap N_5$ uniformly
+in time by \eqref{flu:bg}, \eqref{flu:Bg} and \eqref{flu:smooth}.
+At the terminal time the two functions differ by at most $C_T\kap N_5$ in $\mathsf X$.
+We apply \eqref{flu:est} to $h^\kap-h_{\rm app}$. The first line is orthogonal to $\mathcal N$ and gains a factor $\kap$ there, and hence
+\begin{equation}\label{flu:strong}
+ \sup_{s\le t}\|h^\kap(s)-h_0(s)\|_{\mathsf X}
+ +\|\kap^{-1}Qh^\kap-\chi\|_{L^2([0,t],V_\varpi)}
+ \le C_T\kap N_5 .
+\end{equation}
+
+Now take two terminal times and tests, with solutions indexed by
+$1,2$. In the covariance \eqref{vol:cov} the initial term tends to
+\[
+ \int \big(w_1(0)\cdot w_2(0)+\phi_1(0)\phi_2(0)/c\big)\,\dd x ,
+\]
+since $|F_\kap-M|\le C\kap \varpi$. The bracket contains only $Qh^\kap$.
+By \eqref{flu:strong} and the collision bound in \eqref{flu:variance}
+we can replace $\kap^{-1}Qh^\kap_i$ by $\chi_i$ in the time integral.
+If we replace $F_\kap F_{\kap,*}$ by $MM_*$, the error is at most
+$C\kap$ times the product of the $L^2_sV_\varpi$ norms, since the two densities differ by at most
+$C\kap \varpi\varpi_*$. The limit of the bracket is
+\begin{align}
+ \tfrac12\int BMM_*\Delta\chi_1\,\Delta\chi_2\,\dd x\dd v\dd v_*\dd\omega
+ &=2\int\ang{\chi_1 L\chi_2}\,\dd x \notag\\
+ &=2\int\big(\nu\nabla w_1:\nabla w_2
+        +(D/c)\nabla\phi_1\cdot\nabla\phi_2\big)\,\dd x .
+ \label{flu:limbr}
+\end{align}
+In the last step we use \eqref{op:iso}: the trace term vanishes pointwise, and the transposed
+gradient integrates to zero because the fields are divergence-free. This is the covariance of the noises $\mathcal S$ and $\mathcal J$. We
+integrate \eqref{flu:limbr} up to the smaller of the two terminal times. All fields are Gaussian, so the finite-dimensional distributions
+converge, and the error of the covariance is at most $C_T\kap$ times the
+product of the two terminal $N_5$ norms.
+
+\subsection{Increments on short and long intervals}
+For a solenoidal pair of tests that does not depend on time write $H=H(w,\phi)$,
+$\chi=L^{-1}T_v H$ and $N=\|w\|_{H^3_x}+\|\phi\|_{H^3_x}$.
+The weak equation of Section~\ref{vol:sec} holds in mean square for these tests:
+\begin{equation}\label{flu:weak}
+ Z^\kap_t(f)-Z^\kap_s(f)=
+ \int_s^t Z^\kap_r(\mathcal A^\kap_r f)\,\dd r+
+ W^\kap_t(f)-W^\kap_s(f) ,
+\end{equation}
+where $W^\kap$ is the kinetic noise with the bracket \eqref{flu:noise}; see Appendix~\ref{app:solve}.
+
+Write $\ell=t-s$ for the length of the interval. If $\ell\le\kap^2$, we take $f=H$. This observation feels no noise, and its drift is $T_vH/\kap$, so
+the increment is at most $C_TN\ell/\kap\le C_TN\sqrt\ell$ in root mean square: on short intervals the kinetic path is smooth. If $\ell\ge\kap^2$, we take
+the corrected test $f=H+\kap\chi$, whose drift and bracket are bounded uniformly in $\kap$. Appendix~\ref{app:times} shows that this gives the same bound
+\[
+ \|Z^\kap_t(H)-Z^\kap_s(H)\|_{L^2(\Omega)}\le C_TN\sqrt{t-s}
+\]
+on all intervals. Fourth moments of Gaussian variables now give tightness and continuous versions.
+
+\needspace{8\baselineskip}
+\subsection{The exact order of the error}
+We prove the two bounds in \eqref{flu:rate} one after the other.
+
+\paragraph{Upper bound.}
+We drive the kinetic field for every $\kap$ and the fluid field by the same two independent isonormal Gaussian processes. The first
+acts on $L^2(\dd x\dd v)$, the second on $L^2(B\,\dd s\dd x\dd v\dd v_*\dd\omega)$.
+For a terminal test as above, we apply them to
+\[
+ \sqrt{F_{\kap,0}}\,h^\kap(0),\qquad
+ \mathbf 1_{[0,t]}\sqrt{F_\kap F_{\kap,*}/2}\,\Delta h^\kap/\kap
+\]
+and add the two results. For the limit we use
+\[
+ \sqrt M\,h_0(0),\qquad
+ \mathbf 1_{[0,t]}\sqrt{MM_*/2}\,\Delta\chi .
+\]
+By \eqref{vol:cov} and \eqref{flu:limbr} these fields have the required laws, jointly at all times. By \eqref{flu:strong}, and by a comparison of
+the square roots in Appendix~\ref{app:roots}, the arguments differ by at most $C_T\kap N_5$ in $L^2$. Hence at each time
+\begin{equation}\label{flu:point}
+ \|(Y^\kap_t-Y_t)(w_t,\phi_t)\|_{L^2(\Omega)}
+   \le C_T\kap N_5 .
+\end{equation}
+Here and below vector tests are projected before they are propagated, which costs nothing in the spatial Sobolev norms.
+
+It remains to pass from fixed times to the supremum, and here the logarithm appears. On a grid of spacing about $\kap^2$ there are about $\kap^{-2}$ times, and by
+\eqref{flu:point} the maximum of the differences over the grid is at most $C_TN_5\kap\sqrt{\log(1/\kap)}$, since the variables are Gaussian. Between the grid points
+both paths move by at most a quantity of the same order. Appendix~\ref{app:times} proves this and then sums over the Hermite functions, which gives the upper bound in \eqref{flu:rate}.
+
+\paragraph{Lower bound.}
+The temperature coefficient at the ground Hermite function $\psi_0$
+already detects the difference between kinetic and fluid paths.
+Write $X^\kap=\Theta^\kap(\psi_0)$ and $X=\Theta(\psi_0)$.
+On an interval $[s,t]$ of length $\ell\le\kap^2$,
+\begin{equation}\label{flu:short}
+ \|X^\kap_t-X^\kap_s\|_{L^2(\Omega)}\le C_T\ell/\kap,\qquad
+ X_t-X_s=-\int_s^t\!\int\nabla\psi_0\cdot\dd\mathcal J+R_{s,t},
+ \quad \|R_{s,t}\|_{L^2(\Omega)}\le C_T\ell .
+\end{equation}
+The first estimate follows from \eqref{flu:weak}. For the second we use the
+mild representation with terminal pair $f=(0,\psi_0)$. At $r\in[s,t]$ the backward
+pair differs from $f$ in $H^1_x$ by at most $C_T(t-r)$,
+by the estimates of the time derivative for \eqref{flu:dualw}--\eqref{flu:dualphi}.
+At time $s$ this difference costs $C_T\ell$ in root mean square, by the
+limit of \eqref{flu:variance} applied to hydrodynamic tests.
+On $[s,t]$ the difference of the stochastic integrals costs
+$C_T\ell^{3/2}$ by isometry. This proves \eqref{flu:short}. All these increments and remainders are
+centered Gaussian in their respective representations.
+
+Fix $0<\alpha\le1$ and take $m_0=\lfloor T/\ell\rfloor$ disjoint
+successive intervals of length $\ell=\alpha\kap^2$. Let $\mathsf M_\ell(X)$
+be the maximum of the absolute increments on these intervals.
+The stochastic integrals in \eqref{flu:short} are independent
+with variance $\ell(2D/c)\|\nabla\psi_0\|_2^2>0$. For $m_0$ independent
+standard normal variables the expected absolute maximum is at least
+$c_1\sqrt{\log m_0}$ for large $m_0$, since the lower bound for the Gaussian tail shows that the maximum exceeds
+$\sqrt{\log m_0}$ with probability tending to one.
+We use the upper bound for Gaussian maxima on the remainders and on the kinetic
+increments, and we obtain
+\[
+ \E \mathsf M_\ell(X)-\E \mathsf M_\ell(X^\kap)
+ \ge \big(c_2\sqrt{\ell}-C_T\ell-C_T\ell/\kap\big)\sqrt{\log m_0}.
+\]
+With $\ell=\alpha\kap^2$ the first term in the bracket is $c_2\sqrt\alpha\,\kap$ and the last is $C_T\alpha\kap$. We choose
+$\alpha$ so small that $C_T\alpha<c_2\sqrt\alpha/2$, and
+then take $\kap$ sufficiently small. The left-hand side is then at least a constant times $\kap\sqrt{\log(1/\kap)}$, and it depends only
+on the laws of $X$ and $X^\kap$ separately. Under any coupling it is at most
+$2\E\sup_{t\le T}\|Y^\kap_t-Y_t\|_{-10}$, since the
+ground coefficient has weight one. This gives the lower bound in \eqref{flu:rate}
+and completes the proof of Theorem~\ref{flu:main}.
+\section{Giant temperature fluctuations in the bulk}\label{bulk:sec}
+
+We now apply Theorem~\ref{flu:main} to a gas at rest with a temperature gradient. Physicists derive the law
+\eqref{int:spectrum} for a layer of fluid between two plates that are held at different temperatures; see \cite{KCD,RP}, and
+\cite[\S\S3--4]{OS} for the effects of gravity and of the plates. Here it arises in an initial-value problem without walls and without external forces.
+The cutoff in \eqref{vol:law} has already been removed, and a new length, the scale of the temperature profile, tends to infinity.
+
+Choose $u_0=0$ and $\theta_0(x)=R_0 b(x/R_0)$ with
+$b\in C_c^\infty(\R^3)$, $g=\nabla b(0)\ne0$. As $R_0$ grows, the gradient near the origin stays equal to $g$ and extends over a
+larger and larger region.
+For every fixed $R_0$ the deterministic fluid solution exists for all time,
+$u=0$, $\theta(t)=e^{Dt\Delta_x}\theta_0$.
+Take the limits of Proposition~\ref{vol:prop} and Theorem~\ref{flu:main} for each such profile on each
+fixed finite interval. Use the Fourier transform with phase $-ik\cdot x$
+and inverse measure $\dd k/(2\pi)^3$, and analogously in time.
+Write $q=|k|^2$ and $P_k=I-k\otimes k/q$ at $k\ne0$.
+
+\begin{theorem}\label{bulk:main}
+As $R_0\to\infty$, the velocity and thermal fluctuations converge jointly on
+each finite list of Schwartz tests in continuous paths on bounded time intervals.
+The excess temperature covariance over equilibrium in this limit has spectral density
+\begin{equation}\label{bulk:transient}
+ S_{t,s}^{\rm ex}(k)=|P_k g|^2
+ \int_0^t\!\!\int_0^s e^{-Dq(r+r')-\nu q|(t-r)-(s-r')|}\,\dd r'\dd r .
+\end{equation}
+On tests of integral zero, shifting the observation interval to late times gives
+a stationary limit. Its excess equal-time and space-time spectral densities are
+\begin{equation}\label{bulk:law}
+ S^{\rm ex}(k)=\frac{|P_k g|^2}{D(D+\nu)|k|^4},\qquad
+ S^{\rm ex}(k,\omega)=\frac{2\nu q\,|P_k g|^2}
+ {(\omega^2+\nu^2q^2)(\omega^2+D^2q^2)} .
+\end{equation}
+More generally the same stationary limit holds directly after the fluid
+limit along $R_0,t_0\to\infty$ with $t_0/R_0^2\to\alpha\in[0,\infty)$,
+on observing times $t_0+t$, with $g$ replaced by
+$g_\alpha=(e^{D\alpha\Delta_x}\nabla b)(0)$.
+\end{theorem}
+
+The last statement also concerns tests of integral zero. While the fluctuations build up, the profile itself spreads out, and the statement tells us which gradient
+the fluctuations see. The parameter $\alpha$ is the age of the profile, and $g_\alpha$ is the gradient that is left at the
+origin after diffusion for this time. Together with the equilibrium part, whose spectral density is $1/c=2/5$, the first formula in
+\eqref{bulk:law} is \eqref{int:spectrum}.
+
+The power $|k|^{-4}$ comes from two times. A velocity fluctuation with wave vector $k$ lives for a time of order $1/(\nu|k|^2)$ and carries heat across the gradient as
+long as it lives. The temperature fluctuation that it leaves behind needs a time of order $1/(D|k|^2)$ to spread out. The heat that is carried in one lifetime of the velocity adds up at random over the lifetime of the temperature, so the variance is of the order of the
+product of the two times. The velocity is perpendicular to $k$, so only the part $P_kg$ of the gradient matters.
+
+\begin{proof}
+Let $U$ be the stationary solenoidal velocity field on the whole time axis whose covariance has the Fourier multiplier
+$P_k\exp(-\nu q|r|)$ at the time lag $r$. By \eqref{flu:NS} and its equilibrium initial state, this is the velocity fluctuation for $u=0$.
+The temperature without the velocity term is an independent stationary heat field $\Theta^{\rm eq}$ with multiplier
+$c^{-1}\exp(-Dq|r|)$. We can realize both fields on the whole time axis if we integrate the
+respective flux noises from the infinite past, since for every $k\ne0$
+\[
+ \int_0^\infty 2\nu q\,e^{-2\nu q r}\,\dd r=1,
+\]
+and likewise for $D$. Put $G_{R_0}(s,x)=(e^{Ds\Delta_x/R_0^2}\nabla b)(x/R_0)$, the gradient of the profile at time $s$. The excess field tested on $\phi$ is
+\begin{equation}\label{bulk:response}
+ X^{R_0}_t(\phi)=-\int_0^t U_{t-r}\big(G_{R_0}(t-r,\cdot)
+                                  e^{Dr\Delta_x}\phi\big)\,\dd r .
+\end{equation}
+It collects the heat that the velocity has carried across the gradient at the earlier times $t-r$, and this heat has diffused since then. The integral is an ordinary integral in mean square.
+
+\emph{The profile becomes a constant gradient.} The gradient $G_{R_0}$ is bounded by
+$\|\nabla b\|_\infty$ and tends to $g$ pointwise on fixed intervals, while
+$\|U_s(w)\|_{L^2(\Omega)}\le\|w\|_2$. By dominated convergence $X^{R_0}_t$ tends to the integral $X_t$ with the constant gradient $g$. If we insert the
+covariance of the velocity, we obtain \eqref{bulk:transient}. Its factor $|P_kg|^2$ vanishes when $k$ is parallel to the gradient.
+
+\emph{Late times.} Let $\phi$ have integral zero. Then $\widehat\phi(k)=O(|k|)$ at zero, and
+\[
+ \|e^{Dr\Delta_x}\phi\|_2\le C_\phi(1+r)^{-5/4},
+\]
+which is integrable in $r$. By stationarity we may shift $U$ and $\Theta^{\rm eq}$ back by $t_0$ in the representation at time
+$t_0+t$. At each fixed $r,x$ the integrand tends to the one with the gradient $g_\alpha$,
+and the upper end of the integral tends to infinity. Hence the limit is the
+stationary convolution over all $r>0$. The same argument applies if we first pass to the constant gradient $g$ and then to late times.
+
+Appendix~\ref{app:bulk} bounds the increments in time uniformly, which gives convergence of the paths.
+
+\emph{The spectra.} At equal times we split the quadrant $r,r'>0$ along the diagonal and obtain
+\[
+ \int_0^\infty\!\!\int_0^\infty e^{-Dq(r+r')-\nu q|r-r'|}\,\dd r'\dd r
+ =2\cdot\frac1{2Dq}\cdot\frac1{(D+\nu)q}=\frac1{D(D+\nu)q^2}.
+\]
+The Fourier transform in time of $e^{-\nu q|r|}$ is
+$2\nu q/(\omega^2+\nu^2q^2)$, and the causal heat multiplier is
+$(Dq+i\omega)^{-1}$. This proves \eqref{bulk:law}. For tests of integral zero all integrals over $k$ converge by the bound at equal times and by polarization.
+\end{proof}
+
+A thermometer averages the temperature with a positive weight, so its test function has a nonzero integral. For such a test the integral of
+$|\widehat\phi(k)|^2|k|^{-4}$ over $k$ diverges at zero. By the time $t$ only the waves with
+$|k|>t^{-1/2}$ have reached their stationary strength, and the integral of $|k|^{-4}$ over these waves is of order $t^{1/2}$ in three dimensions.
+The next result makes this precise.
+
+\begin{corollary}\label{bulk:growth}
+In the constant-gradient limit a test $\phi$ of nonzero integral has
+no stationary thermal law. Its variance grows as
+$C_g|\int\phi|^2\sqrt t$ with $0<C_g<\infty$.
+More precisely, jointly on any finite collection of Schwartz tests,
+$A_0^{-1/4}\Theta_{A_0 t}(\phi)$ converges as $A_0\to\infty$ in
+continuous paths on bounded intervals to
+\[
+ -\left(\int\phi\right)\int_0^t U_{t-r}(g\,p_{Dr})\,\dd r ,
+\]
+where $p_{Dr}$ is the heat kernel at time $Dr$ and the same stationary
+velocity law is used for all the tests.
+\end{corollary}
+
+The proof in Appendix~\ref{app:bulk} rescales time by $A_0$ and space by $\sqrt{A_0}$, so that every test concentrates at the origin.
+
+\paragraph{A closed form for $C_g$.}
+We integrate \eqref{bulk:transient} for $t=s=1$ over $k$ first. The mean of $|P_kg|^2$ over all directions of $k$ is
+$\tfrac23|g|^2$, and $\int e^{-a|k|^2}\,\dd k/(2\pi)^3=(4\pi a)^{-3/2}$, so
+\[
+ C_g=\frac{2|g|^2}{3}\cdot\frac{2}{(4\pi)^{3/2}}\int_0^1\!\!\int_0^r
+ \frac{\dd r'\,\dd r}{\big((D+\nu)r+(D-\nu)r'\big)^{3/2}}
+ =\frac{2|g|^2}{3\pi^{3/2}(D-\nu)}\left(\frac1{\sqrt{D+\nu}}-\frac1{\sqrt{2D}}\right).
+\]
+For $\nu=D$ this is to be read as its limit $|g|^2/\big(3\pi^{3/2}(2D)^{3/2}\big)$.
+
+\paragraph{Other dimensions.}
+The same calculation for the linear equations \eqref{int:LL} in $\mathsf d\ge2$ dimensions shows where the square root comes from. By scaling, the
+variance for a test of nonzero integral grows like $t^{2-\mathsf d/2}$ for $\mathsf d<4$. It grows like $\log t$ for $\mathsf d=4$ and stays
+bounded for $\mathsf d>4$, since $|k|^{-4}$ is integrable at zero exactly in these dimensions. In the plane a test of integral zero has in general no stationary law either: if its first moment is not
+zero, its variance grows like $\log t$.
+
+\begin{remark}[Angle and normalization]\label{bulk:norm-rem}
+If $\vartheta$ is the angle between $k$ and $g$, then $|P_kg|^2=|g|^2\sin^2\vartheta$, and at fixed $0<\vartheta<\pi$ a wavelength twice as long gives $2^4=16$ times the excess. Without gravity, \cite[(15)]{OS} is the same law, written with $|k_\perp|^2=|k|^2\sin^2\vartheta$ in the numerator and $|k|^6$ in the denominator.
+\end{remark}
+\section{Discussion}\label{dis:sec}
+
+We have derived the noise of fluctuating hydrodynamics from a gas in which only the initial state is random, even when this gas moves and its
+temperature is not uniform. We close with four problems that our proof does not reach.
+
+\paragraph{A joint limit.}
+We let the diameter tend to zero first, then the size of the cloud to infinity, and then the Knudsen number to zero. In a real gas all three numbers are given at once, so we ask how they may depend on each other.
+
+\begin{conjecture}\label{dis:joint}
+Let $(u,\theta)$ be a smooth solution of \eqref{bg:NSF} on $[0,T]$ with the data of Section~\ref{bg:sec}. Start the hard spheres of diameter $d$ from the
+law \eqref{vol:law}, where $\kap=\kap(d)\to0$ and $R=R(d)\to\infty$ as $d\to0$ in such a way that
+\[
+ \frac d\kap\longrightarrow0\qquad\text{and}\qquad R\,\kap\longrightarrow\infty .
+\]
+Then, jointly for every finite list of Schwartz tests $(w,\phi)$, the processes $Z^{d,R,\kap}_t\big(H(\leray w,\phi)\big)$ converge in law in $D([0,T])$ to
+$U_t(w)+\Theta_t(\phi)$, where $(U,\Theta)$ is the solution of \eqref{flu:NS}--\eqref{flu:heat} in Theorem~\ref{flu:main}.
+\end{conjecture}
+
+The first condition says that the gas is dilute. By \eqref{vol:law} the spheres fill a fraction of the volume of order $\eta d^3=d/\kap$. In a gas of
+finite density the pressure, the two transport coefficients, and the noise all change by relative amounts of this order, and these changes must disappear. The second condition concerns the
+edge of the cloud. The gas expands into empty space, and this disturbance runs inward at the speed of sound, which is of order $1/\kap$
+in the units of the fluid. It must not reach the place where we observe. The conditions also explain why the limit equations are linear: on the scale of the flow, the square of the fluctuations is smaller than the square of
+the flow by a factor of $1/(\eta\kap^2)=\kap(d/\kap)^2$, which tends to zero.
+
+At equilibrium, a joint limit is known if $1/\kap$ grows at most like
+a threefold iterated logarithm \cite[Theorem~1.1]{BGSSfluid}. The conjecture allows $1/\kap$ to grow like any power of $1/d$ below the first. To prove it, one would have to control
+histories in which a particle collides about $\kap^{-2}$ times.
+
+\begin{question}[Walls]
+Put the gas between two plates that are held at different temperatures. Does it have a stationary state whose temperature fluctuations follow
+\eqref{int:spectrum} at wavelengths much shorter than the distance between the plates?
+\end{question}
+
+This is the setting of the experiments. For the fluid equations with noise, the spectrum is known to remain finite at the longest waves, because of the
+plates and gravity \cite{OS}. In Theorem~\ref{bulk:main} the gradient is instead a slowly spreading initial profile, and stationarity holds
+only for tests of integral zero.
+
+\begin{question}[Shear]
+Replace the temperature gradient by a velocity gradient, $u_0(x)=R_0b(x/R_0)$ for a divergence-free field $b\in C_c^\infty(\R^3)$ that is odd. What is the law of the
+velocity fluctuations near the origin as $R_0\to\infty$?
+\end{question}
+
+The gas at the origin stays at rest, because the flow remains odd. Theorem~\ref{flu:main} applies to each fixed $R_0$ on every interval on which the flow is regular. The limit is less explicit than \eqref{bulk:law}, because
+the mean flow turns and stretches the wave vectors.
+
+\begin{question}[The constant in the rate]
+Does the optimal error in \eqref{flu:rate}, divided by $\kap\sqrt{\log(1/\kap)}$, converge as $\kap\to0$?
+\end{question}
+
+In our proof the lower bound comes from time intervals of length about $\kap^2$, where the kinetic path is smooth and the fluid path is not. This suggests that
+the limit exists and depends only on the norm, on the noise in \eqref{flu:NS}--\eqref{flu:heat}, and on the way in which the kinetic path becomes smooth.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+
+\section{Collision histories: completion of the proof of Lemma~\ref{kin:mark}}\label{app:hist}
+
+\subsection{Terminology}
+We collect the notions of \cite[\S\S3--5]{O} that the proof uses. A \emph{line} is the path of one
+particle, from its entry into the history to its end. The $r$ particles whose records we
+observe are the \emph{roots}. The expansion works backwards through the slabs. In each slab it
+keeps the particles that have influenced the roots, and at the lower end of a slab a
+line may continue into the slab below or start there from an independent one-particle input
+$g_i$. A \emph{history} consists of the lines, their contacts with the prescribed order on every
+line, and for each contact the choice between scattering (\emph{C}) and passing
+(\emph{O}). The passages come from expanding the condition that two groups do \emph{not}
+meet. The \emph{complexity} counts the lines with an initial link, the lines that continue
+between slabs, and the recollisions. We write $n_i$ for the number of lines in slab $i$ and
+$n=\sum_in_i$.
+
+We use three facts from \cite{O}.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item The factorial cumulants of the pasted dynamics with bounded records are sums over connected histories
+of complexity at most $K$, up to an error that is smaller than any prescribed power of
+$\eps$ if $K$ is large \cite[Theorem 4.9]{O}.
+\item In a history of complexity at most $K$, the coordinates of Section~\ref{kin:sec} are
+independent \cite[Lemma 5.2]{O}. The numbers $p$ of initial links, $n_i-a_i$ of lines without a merger of their own, and
+of recollisions are bounded in terms of $K$ \cite[(5.4)--(5.5)]{O}.
+\item Without the restriction to $I$, the sum over all histories with given $n_1,\dots,n_L$ is at most
+$C_K(1+n)^{d_K}(C\tau\sqrt L)^n\mu^{1-r}$ \cite[Lemma 5.4]{O}. Since $\tau=T/L$, the base is $CT/\sqrt L$, and it is less
+than one for large $L$.
+\end{enumerate}
+
+\subsection{Carrying the two records}
+In \cite{O} a particle may carry the sum of test values that were read off at fixed
+times. We need two records of another kind, the top speed $V$ and the indicator $B_I$
+of a collision in $I$. We now show that the expansion of \cite[\S4]{O} holds for them
+as well, since only its output map changes.
+
+One slab of the expansion works as follows. We observe the particles $1,\ldots,s$, and
+$j$ further particles take part. Let $X$ be the state of all $s+j$ particles at the
+beginning of the slab. The particles are divided into clusters $C$. Each cluster moves
+by itself, as if the others were absent, and $\mathbf 1^{\rm con}_C(X)$ indicates that
+its accepted collisions connect it. The clusters are then grouped into blocks $Q$ with
+weights $u(Q;X)$, which come from the contacts between different clusters. The observed particles are all particles that we still need in the slab above, even if they only influence a root
+there. Records are carried by a fixed
+subset of them, the particles whose records we finally want. For a particle $l$ of this subset, in
+the cluster $C$ and with the state $(z_l,V_l,B_l)$ at the beginning, we let the slab end with
+\[
+ \widehat\Psi_l(X)=\big(z_l',\ \max\{V_l,V_l^C\},\ \max\{B_l,B_l^C\}\big).
+\]
+Here $z_l'$ is its phase point at the end of the slab, $V_l^C$ is its top speed in the
+slab, and $B_l^C$ is $1$ if it has an accepted collision at a time of the slab that
+lies in $I$. All three are read off from the motion of the cluster $C$ alone. For the other
+observed particles $\widehat\Psi_l(X)=z_l'$, and phase points at fixed times are appended as in \cite[\S4.1 and \S5.1]{O}. The
+kernel \cite[(4.9)]{O} becomes
+\[
+ \widehat{\mathcal K}_{s,j}(X,\dd X')
+ =\sum_{\mathcal C}\ \prod_{C\in\mathcal C}\mathbf 1^{\rm con}_C(X)
+  \sum_{\mathcal Q}\ \prod_{Q\in\mathcal Q}u(Q;X)\
+  \delta_{(\widehat\Psi_1(X),\ldots,\widehat\Psi_s(X))}(\dd X') ,
+\]
+with the same partitions $\mathcal C$ and $\mathcal Q$ as in \cite{O}. In \cite{O} the expansion stops as soon as a block becomes too large. The kernel for these stopped terms, which form the small
+remainder \cite[\S4.2]{O}, changes in the same way. We start with $V_l=|v_l|$ and
+$B_l=0$, and we store $V/(1+V)$ in place of $V$, so that all records are bounded. We always expand up to time $T$, whatever $w$
+is, since $V$ is the top speed on all of $[0,T]$.
+
+The results of \cite[\S4]{O} that we use remain true for four reasons.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The identity \cite[(4.3)]{O} holds for every test of the histories of the
+observed particles. Whenever a term in it is not zero, the separate motions of the
+clusters together are the motion of the whole system. Hence $V_l^C$ and $B_l^C$ are
+the true top speed and the true indicator.
+\item The factors $\mathbf 1^{\rm con}_C$ and $u(Q;X)$ do not depend on the records.
+For a test $H$ with $|H|\le1$ we therefore have the old bound
+\[
+ \Big|\int H(X')\,\widehat{\mathcal K}_{s,j}(X,\dd X')\Big|
+ \le\sum_{\mathcal C}\prod_{C\in\mathcal C}\mathbf 1^{\rm con}_C(X)
+    \sum_{\mathcal Q}\prod_{Q\in\mathcal Q}|u(Q;X)| .
+\]
+The same holds for the kernel of the stopped terms, with the products over forests of \cite[\S4.2]{O} in place
+of $u$. The estimates of the remainders in \cite[Lemmas~4.3 and~4.8, Theorem~4.9]{O} use
+nothing else about the test. In particular they are uniform in the window $I$.
+\item The records of a particle depend only on its own cluster. The expansion therefore
+still splits into a product over connected components, and the cumulants of the retained expansion are the sums of
+the connected histories, as in \cite[Lemma~4.7]{O}.
+\item If we forget the records, $\widehat{\mathcal K}_{s,j}$ becomes the kernel of
+\cite{O}. The one-particle inputs $g_i$ are therefore the same as there. A particle with
+a record is followed back to time zero \cite[Lemma~4.6]{O}, so no input $g_i$ has to
+supply a part of its record.
+\end{enumerate}
+
+In a history the records are easy to bound. If $B_I=1$, then the line of the particle has
+a scattering contact at a time in $I$, and $V^2$ is at most the sum of the squared entrance
+velocities. These are the only two facts about the records in a history that the proof of
+Lemma~\ref{kin:mark} uses.
+
+\subsection{Reduction to a marked contact}
+By \eqref{kin:exp} and $V_j^2\le Y$ we may restrict the records to $V_j\le C_0\sqrt\mu$. If
+$C_0$ is large, the rest is exponentially small on the factorial measures
+themselves, even with the weight $W_d$, because the factors from counts and weights are bounded by a polynomial in
+$1+Y$. The same argument on independent copies covers the products in the
+inversion formula for cumulants. After this restriction the weight costs at most $C\mu^{rd/2}$. We apply fact (i) with an
+accuracy power greater than $A+2(r-1)+rd$. The error is then $O(\mu^{1-r}\eps^A)$, and
+connected histories of complexity at most a fixed $K$ remain. We remove the auxiliary lines that serve only the coarse bounds.
+
+On these histories we drop the restriction of the speeds and use $V_j^2\le E_0$, the total squared speed of
+all entering particles. The initial links come with the weight \cite[(5.3)]{O}: two linked particles are at distance at most
+$R\eps$, or the link carries a factor $\eps^{D}$. We choose the tail power $D$ greater than $2K+A$. Histories with at least one
+such tail cost $O(\mu^{1-r}\eps^A)$, by the bound that follows \cite[(5.8)]{O} and by
+\cite[Lemma 5.4]{O}, since the Gaussian factor absorbs a fixed polynomial in $1+\sqrt{E_0}$. What remains are connected
+histories with a forest of $p$ genuine initial links, possibly none.
+
+Without $B_{I,1}$ the first bound in \eqref{kin:bounds} now follows from fact (iii). With $B_{I,1}$ we choose
+a scattering of the recorded particle in $I$ and mark it. There are at most $n+O_K(1)$
+choices by fact (ii). The main step in Section~\ref{kin:sec} applies to each of them.
+
+\subsection{Formal histories and entrance points}\label{app:entrance}
+The time of a recollision is computed from the earlier contacts, so nothing
+prevents it from coming out later than the next prescribed merger. Kang gives an
+example with mergers at the times $1/5$, $2/5$, and $9/20$, where the recollision
+listed before the last merger comes out at $7/15$ \cite[\S4.2]{Kang}. No motion of
+the gas looks like this. Kang extends every history to a motion defined at all
+times, and therefore gives such cases the weight zero.
+
+We can keep them, because we use the extended histories only for an upper bound.
+We go through the contacts in the order of the list. Each step uses the current
+straight lines of two particles and their velocities, and it never compares two
+times. Every true history is among the extended ones, with the same weight, so the
+additional cases can only enlarge the integral. The velocities change by the
+elastic rule, one contact of the list after the other, and hence the energy bound
+holds whether or not the computed times increase. Finally, the shift
+\eqref{kin:shift} moves all lines of an extended history together, and with them
+the time of every contact. Lemma~\ref{app:formal} states these three facts
+precisely.
+
+We fix the list of contacts of a connected history in its prescribed order. For
+each contact the list says whether it is a merger or a recollision, whether the
+particles scatter or pass through each other, and in which slab it lies. We also fix
+the velocities with which the particles enter and the directions $\omega_\ell$ of the mergers. The remaining
+parameters are the merger times $t_\ell$ and the differences $y_{jk}$ of the initial
+links. They form a point $\mathbf t$ of the closed convex set $\mathcal D$, in which the
+merger times of each slab are ordered.
+
+A \emph{true history} is one that contributes to the integral \cite[(3.8)]{O} for this list. From $\mathbf t$ we build a \emph{formal history}, one contact after the other. Every
+particle has a current line $x_j(t)=\xi_j+t\,v_j$, which we use for all real $t$.
+\begin{itemize}[leftmargin=*]
+\item At a merger we translate one of the two groups so that the current lines of
+the two particles satisfy
+\[
+ x_j(t_\ell)-x_k(t_\ell)=-\eps\,\omega_\ell .
+\]
+The step fails if $(v_j-v_k)\cdot\omega_\ell\le0$.
+\item At a recollision the difference $x_j-x_k$ is already known. A straight line
+enters a ball at most once. If it does, this gives the time and the direction of the
+contact. If it does not, the step fails.
+\item If the particles scatter, they continue from the contact on new lines, with
+the velocities of the elastic rule.
+\end{itemize}
+Let $\Phi(\mathbf t)$ be the product of the factors $(v_j-v_k)\cdot\omega_\ell$ over
+all mergers, and put $\Phi(\mathbf t)=0$ if a step fails. We write $b_*$ for the
+direction of the shift \eqref{kin:shift}.
+
+\begin{lemma}\label{app:formal}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $\mathbf t$ belongs to a true history with this list of contacts, then the
+formal history is the true one, up to a common translation and as long as the particles exist, and $\Phi(\mathbf t)$ is the product of its merger
+fluxes.
+\item If $\mathbf t$ and $\mathbf t+s\,b_*$ both lie in $\mathcal D$, then
+$\Phi(\mathbf t+s\,b_*)=\Phi(\mathbf t)$. If $\Phi(\mathbf t)>0$, then the time of
+every contact, recollisions included, is larger by $s$ at $\mathbf t+s\,b_*$ than
+at $\mathbf t$.
+\item Let the squared entrance velocities of all particles, in all slabs, add up to at most $P$. We keep $\mathbf t$, the directions, the choices between scattering and passing, and the choices for the recollisions fixed and sum over the
+pairs that merge. A pair that already belongs to one group counts as zero. Then
+\[
+ \sum_{\rm pairs}\Phi\le\prod_i\big(n_i^{3/2}\sqrt P\,\big)^{a_i},
+\]
+where $n_i$ is the number of particles in slab $i$ and $a_i$ the number of its
+mergers.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) In a true history both particles are on their current lines when they touch.
+At a merger this is the equation above. At a recollision the true contact is an
+entrance of the relative line into the ball, and there is only one. By induction
+along the list the two histories agree.
+
+(ii) We claim that after each step the lines at $\mathbf t+s\,b_*$ arise from the
+lines at $\mathbf t$ by
+\[
+ \xi_j\longmapsto \xi_j-s\,v_j ,
+\]
+up to one common translation for each group. For the initial groups this is the
+second half of \eqref{kin:shift}, and for a single new particle there is nothing to
+show. Suppose that the claim holds before a contact at time $t$. The new line of
+particle $j$ is at time $t+s$ where the old one was at time $t$, since
+\[
+ (\xi_j-s\,v_j)+(t+s)\,v_j=\xi_j+t\,v_j .
+\]
+So the contact takes place at time $t+s$ with the same direction and the same
+velocities. For a merger this is the prescribed time $t_\ell+s$. The equation of the contact fixes the difference of the two
+translations, so after the merger they coincide. For a recollision it
+is the only entrance into the ball, and hence the computed time. If the particles
+scatter at the point $x$ and particle $j$ leaves with velocity $v_j'$, its new
+constant is $x-t\,v_j'$ in the first history and $x-(t+s)\,v_j'$ in the second. The
+two differ by $-s\,v_j'$, which proves the claim after the contact. A step fails for
+$\mathbf t$ exactly when it fails for $\mathbf t+s\,b_*$, and all fluxes agree.
+
+(iii) An elastic contact preserves the sum of the two squared velocities, a particle
+that leaves at an interface only lowers the total, and a new particle brings its entrance
+velocity, which is already counted in $P$. Therefore the squared
+velocities of the particles in slab $i$ add up to at most $P$ at every step of the
+list, whatever the computed times are. By the Cauchy--Schwarz inequality,
+\[
+ \sum_{j<k}|v_j-v_k|\le(n_i-1)\sum_j|v_j|\le n_i^{3/2}\sqrt P .
+\]
+The velocities before a merger depend only on earlier entries of the list. We can
+therefore sum over the pair of the last merger first, then over the pair of the one
+before it, and so on.
+\end{proof}
+
+We fix one contact of the list and ask for how long it lies in the window $I$ of
+length $h$. By (ii), its time grows at unit speed along each chord of $\mathcal D$
+in the direction $b_*$, while $\Phi$ stays constant. With the exterior normal
+$\mathbf n$ and the surface measure $\sigma$ this gives
+\[
+ \int_{\mathcal D}\mathbf 1_{\{\text{contact in }I\}}\,\Phi\,\dd\mathbf t
+ \le h\int_{\partial\mathcal D}(-b_*\cdot\mathbf n)_+\,\Phi\,\dd\sigma .
+\]
+A boundary point, where two merger times agree or one of them is the end of a slab,
+causes no difficulty, because the formal history uses the order of the list and not
+the order of the times.
+
+\emph{The weight of the entrance points.}
+The volume element of $\mathcal D$ is $|b_*\cdot\mathbf n|\,\dd\sigma(z_0)\,\dd s$ in the coordinates $z_0+sb_*$ of
+Section~\ref{kin:sec}, and tangential boundary points and corners project to
+a set of measure zero. Relative to the volume of $\mathcal D$ the entrance points
+have the total weight
+\[
+ \frac{\int_{\partial\mathcal D}(-b_*\cdot\mathbf n)_+\,\dd\sigma}
+      {|\mathcal D|}
+ =\sum_i\frac{a_i}{\tau}
+  +\sum_{jk\ {\rm initial}}\frac{3|v_j^0-v_k^0|}{4R\eps}.
+\]
+Indeed, a line enters an ordered time simplex only where the first time equals the lower
+end of the slab, because the faces of equal times are parallel to $b_*$. This gives $a_i/\tau$. A ball of
+radius $R\eps$ contributes the area $\pi(R\eps)^2$ of its shadow times the
+relative speed, divided by its volume.
+
+The second sum contains the large factor $\eps^{-1}$. It is present only if the history has an
+initial link, and then this link itself has a small probability: by
+\cite[(5.8)]{O} the number of particles, the weights of the mergers, and the volumes of the
+$p$ balls together supply $\mu^{1-r}\eps^p$. So the first link pays for the factor
+$\eps^{-1}$. For a history with $n$ particles, counted once in every slab, the restriction to $I$
+thus costs at most
+\[
+ C_K\,h\,(1+n)^2(1+\tau^{-1})(1+\sqrt P)
+\]
+times the fixed velocity weight, compared with the bound without this restriction. Here $K$
+bounds the complexity, and the choice of the marked contact is included. The Gaussian factor
+$e^{-cE_0}$ absorbs every fixed power of $P$.
+
+\subsection{The sum over all histories}
+It remains to sum the last bound over the pairs that merge. The order of summation matters. If we
+bounded every relative speed by the worst case and then counted all pairs, we would obtain a divergent sum.
+
+We first fix the initial links, the slab sizes $n_i$, the identification of lines between
+slabs, the choices between scattering and passing, and the recollisions with their places in the
+list, as in \cite[Lemma 5.3]{O}. For an upper bound we may mark a contact by its place in the list and drop the
+requirement that it involves a prescribed root. Then neither $b_*$ nor the measure on the
+boundary of $\mathcal D$ depends on the pairs that merge, and Lemma~\ref{app:formal}(iii) applies at each
+fixed boundary point. Together with the factorials \cite[(5.9)]{O}, which come from the labels of the
+new particles in each slab, this is the estimate \cite[(5.11)--(5.12)]{O} of the case without a window.
+
+By Appendix~\ref{app:entrance}, the restriction to $I$ multiplies the bound by at most
+$C_Kh(1+n)^2(1+\tau^{-1})(1+\sqrt P)$ and by the fixed velocity weight. The sum over dyadic
+values of $P$ is \cite[(5.13)]{O} with the exponent $\sum_ia_i$ increased by a fixed integer, and this changes it by at
+most a polynomial in $1+n$ and a constant. The sum over $n$ then converges because of
+the factor $(CT/\sqrt L)^n$ of fact (iii). This completes the proof of
+Lemma~\ref{kin:mark}. \qed
+
+\subsection{Details for the proof of Theorem~\ref{kin:main}}\label{app:tight}
+\emph{The paths.}
+All centered paths are right-continuous with left limits. The microscopic paths have
+this property, and their unnormalized sums are bounded in norm by $CY$, so their expectations have it by dominated
+convergence.
+
+\emph{The fourth moment in $\mathcal H$.}
+The identity \eqref{kin:partitions} also holds for several functions, if all
+functions of a block are evaluated at the same record. We apply it to the increments of $\Psi$. For the centered increment
+$\Xi=\sum_j(\Psi(z_j(w))-\Psi(z_j(u)))-\E(\cdots)$ and an orthonormal basis of $\mathcal H$
+we have
+\[
+ \E\|\Xi\|_{\mathcal H}^4=\sum_{a,b}\E\big(\Xi_a^2\,\Xi_b^2\big).
+\]
+Each summand is a fourth cumulant plus three products of two second cumulants. In
+each of the resulting integrals the sums over $a$ and $b$ combine into two inner products
+in $\mathcal H$, which are bounded by the product of four norms, and each norm is at most $G_I$.
+We do this first for finitely many basis vectors and then let their number grow. This gives
+\eqref{kin:fourth}.
+
+\emph{Interpolation.}
+Divide $[0,T]$ into $\lceil T\mu\rceil$ equal cells. The linear interpolant between
+the cell ends has fourth moments of increments bounded by $Ch^2$ for \emph{all} $h$. Within one
+cell this follows from \eqref{kin:fourth} for the whole cell, multiplied by the fourth power of the
+relative length, and for a general increment we split off the two partial cells. By the
+continuity theorem of Kolmogorov the interpolants are uniformly equicontinuous in
+probability. It remains to compare them with $X^\eps$ inside a cell. There
+\eqref{kin:partitions} for $g=G_I$ bounds the first four cumulants by a constant, so
+$\E(\sum_j G_{I,j})^4\le C$. By \eqref{kin:osc} the oscillation of $X^\eps$ from the
+left end is at most
+\[
+ \mu^{-1/2}\Big(\sum_j G_{I,j}+\E\sum_j G_{I,j}\Big).
+\]
+By Chebyshev's inequality and a union bound over the cells, the uniform distance between the process and
+its interpolant exceeds $\delta$ with probability at most $C\delta^{-4}/\mu$.
+
+\emph{A fixed time.}
+Fix $t$. Let $\Pi_J$ be increasing orthogonal projections of finite rank that converge
+strongly to the identity of $\mathcal H$, and put $R_J=(1-\Pi_J)\Psi$. The identity
+\eqref{kin:partitions} for $k=2$ gives
+\begin{align*}
+ \E\|(1-\Pi_J)X^\eps_t\|_{\mathcal H}^2
+ &=\int\|R_J(z_1(t))\|_{\mathcal H}^2\,\dd c_1^\eps\\
+ &\quad+\mu\int
+ \langle R_J(z_1(t)),R_J(z_2(t))\rangle_{\mathcal H}\,\dd c_2^\eps .
+\end{align*}
+If we forget the unused records, these are the cumulants of the phase points alone. With a
+continuous cutoff in the velocities the integrands are bounded continuous functions, and
+\cite[Theorem 5.1]{O} gives the limits for fixed $J$. The error of the cutoff
+is uniformly small by the first bound in \eqref{kin:bounds} with higher powers, since
+$\|R_J(z)\|\le C(1+|v|)^2$. For a fixed cutoff the limiting measures have finite variation, and
+the integrands tend to zero pointwise as $J\to\infty$. Hence
+\[
+ \lim_{J\to\infty}\limsup_{\eps\to0}\E\|(1-\Pi_J)X^\eps_t\|_{\mathcal H}^2=0 .
+\]
+The full second moments are bounded by the same estimate. Together these two facts
+give tightness of $X^\eps_t$.
+
+\emph{Identification of the limit.}
+For a scalar test $q$ the same second-order bound gives
+\[
+ \E|X^\eps_t(q)|^2
+ \le C\left(\sup_{x,v}(1+|v|)^{-3}|q(x,v)|\right)^2 .
+\]
+Each test in \eqref{kin:tests}, and each $\chi_j(v)w(x)$ with $w$ smooth and compactly
+supported, can be approximated in this norm by smooth tests that are cut off in space and
+velocity. The approximation also holds in the test norm \cite[(2.18)]{O} for any exponent in
+$(0,\beta)$. So the convergence of the pasted process at finitely many times,
+\cite[\S6, Proposition 6.2]{O}, extends to these tests by \cite[Proposition 2.5]{O} and the
+last estimate. Smooth compactly supported tests on the Sobolev components, together with the
+scalar coordinates, separate points. They therefore determine the joint law of every
+continuous limit.
+
+\emph{Return to the true motion.}
+We couple the two motions as in \cite[Proposition 7.1]{O}. The event $E_\eps$ that they
+ever disagree has probability $O(\eps^{1+\eta})$ for some $\eta>0$. The difference of the
+uncentered sums is at most $CY\mathbf1_{E_\eps}$ in norm, uniformly in time. By \eqref{kin:exp} all
+moments of $Y/\mu$ are bounded. For $p>(1+\eta)/\eta$ H\"older's inequality thus bounds the
+difference of the two exact means, after normalization, by
+\[
+ C_p\sqrt\mu\,\Pp(E_\eps)^{1-1/p}=o(1).
+\]
+Outside $E_\eps$ only this deterministic difference remains.
+
+\subsection{The revised estimates of Deng, Hani, and Ma}\label{app:versions}
+Section~\ref{kin:sec} rests on \cite{O}, and \cite{O} rests on estimates of Deng, Hani, and Ma that have been revised since. The
+revision does not affect what we use, for the following reasons. Reference \cite{O} quotes \href{https://arxiv.org/abs/2408.07818v3}{version~3} of \cite{DHM}, and
+\href{https://arxiv.org/abs/2408.07818v4}{version~4} has revised some estimates. The following changes touch estimates that are used in \cite{O}, and each of them leaves the
+exponent in \cite[Proposition~7.1]{O} as it is.
+\begin{enumerate}[leftmargin=*]
+\item \emph{The number of connections, \cite[v4, (15.8), pp.~194--195]{DHM}.}
+Version~4 halves the coefficient of this number relative to \cite[v3, p.~184]{DHM}. In
+\cite[Proposition~7.5(iv)]{O} the bound on the number of pairs in the second sequence
+becomes $(m/2-10^5 S)/10$, where $m$ counts connections and $S=a+z+y$ in the notation of
+\cite{O}. In the proof of \cite[Lemma~7.8]{O} we take the auxiliary threshold, called $R_0$ there and
+$\varrho$ here, to be twice $(10^5+100/\delta)(1+2B)$, and we choose the finite
+increasing sequence of thresholds $\kappa_j$ of \cite{O} and the initial cutoff of the
+excess with this larger value. The case that uses the estimate has
+$m>\varrho\kappa_j$ and $S\le(1+2B)\kappa_j$. The number of free singletons remains at
+most $S$ by \cite[v4, p.~195]{DHM}, and the enlarged side is nonempty by construction, as
+version~4 requires. Hence the gain minus the cost exceeds
+\[
+ 10(1+2B)\kappa_j-2S\ \ge\ 8(1+2B)\kappa_j\ >\ \tfrac65 .
+\]
+The other cases do not use the revised estimate, and all thresholds are chosen
+before the number of slabs and the small diameter.
+\item \emph{The Gaussian exponents at a fixed root, \cite[v4, (14.29), pp.~184--185]{DHM}.}
+Version~4 keeps $\beta/(80L)$ for the marked output and $\beta/(80L)$ for each remainder
+input; compare \cite[v3, p.~176]{DHM}. By conservation of energy, each of the two
+corresponding energies is at most the total incoming energy, so together they cost at
+most $\beta/(40L)$ times this energy. Both remaining Gaussian factors are strictly positive for
+fixed $L$, and the same integrations go through in \cite{O}.
+\item \emph{The number of collisions in a set, \cite[v4, Proposition~15.2, p.~188]{DHM}.}
+Version~4 changes the function $G(q)$ of \cite[v3, p.~179]{DHM} and assumes that the
+history comes from a real trajectory. In \cite{O} only the existence of some finite increasing
+function $G$ is used, and the histories to which the proposition is applied come from real trajectories
+by definition \cite[\S7.1]{O}. A further fixed power of the logarithm in the count before
+\cite[v4, (14.28)]{DHM} is allowed by \cite[Theorem 3.3(b)]{O}.
+\end{enumerate}
+\section{Proof of Lemma~\ref{op:lem}}\label{app:op}
+
+\emph{The kernel.}
+Integration over the hemisphere of incoming directions gives $\pi|v-v_*|$, and hence
+$\lambda$ is comparable to $m$. For a fixed relative velocity $u=v-v_*$, reflection
+sends $[u\cdot\omega]_+\dd\omega$ to $|u|\,\dd\sigma/4$ on the unit sphere of outgoing directions $\sigma$, since the
+cosine of the scattering angle is $1-2(\widehat u\cdot\omega)^2$. The two gain terms, with
+$h(v')$ and with $h(v_*')$, are therefore equal. In the first we write $v_*=v-r\omega+z$ with $z\perp\omega$ and $r>0$, so that
+$v'=v-r\omega$. We call this velocity $w$. Integration in $z$ over the plane perpendicular to $\omega$ removes two
+Gaussian components and leaves a one-dimensional Gaussian density. Since $r\,\dd r\,\dd\omega=\dd w/r$, conjugation
+of $K$ by $M^{b/2}$ gives the Lebesgue kernel \eqref{op:kernel}.
+
+\emph{Compactness.}
+For some $a_b>0$ the first term of \eqref{op:kernel} is bounded by
+\[
+ C_b\,r^{-1}\exp\big[-a_b(r^2+|v\cdot n|^2)\big],
+\]
+and also with $w$ in place of $v$. Integration over the angle shows that its integral
+in $w$ is at most $C/m(v)$, and the same holds after multiplication by any fixed nonnegative power of $1+r$,
+as well as with $v$ and $w$ exchanged. The second term satisfies the same bounds. By Schur's test the kernels cut
+off to bounded $v$ and $w$ converge in operator norm. The cut-off kernels are Hilbert--Schmidt, so $K$ is
+compact. In addition, the functions $w\mapsto K(v,w)$ are bounded in $L^2(\dd w)$ uniformly in $v$ and depend
+continuously on $v$ in this norm, since the part $r<\delta$ contributes only $O(\delta)$ to the squared norm.
+
+\emph{The kernel of $L$ and the gap.}
+The formula for $\ang{hLk}$ follows if we exchange the particles and reverse the collision. It extends to the
+form domain $L^2(\lambda M)$. Suppose that the form vanishes at $h$. By the formula with outgoing directions,
+$h(y+z)+h(y-z)$ then depends on $z$ only through $|z|$, for almost every $y$. We convolve in $y$ with a
+smooth compactly supported function and obtain the same property for a smooth function. At
+$z=0$ it forces the Hessian of this function to be a multiple of the identity. The mixed derivatives vanish, so each
+diagonal derivative depends on one coordinate only, and their common value is constant. In the
+limit of distributions we obtain exactly the functions in $\mathcal N$.
+
+The operator $L$ is self-adjoint as a bounded symmetric perturbation of $\lambda$. Suppose that there were no gap. Then some
+$h_j=Qh_j$ have norm one in the form domain while $\ang{h_jLh_j}\to0$. A subsequence converges weakly to some $h$ there, and
+compactness of $K$ gives $\ang{hKh}=1$. Since the form is nonnegative, $h$ has norm one and the form vanishes at $h$. This contradicts $h=Qh$.
+
+\emph{Weights and tensors.}
+On $L^2(M^b)$ with $b\le1$ the projection $P$ is bounded. The operator $(L+P)\lambda^{-1}$ is the identity plus a compact
+operator, and it is injective because $L^2(M^b)\subset L^2(M)$. The Fredholm alternative gives the asserted inverse. Finally,
+$L$ commutes with rotations. By parity the mixed term $\ang{A_{ij}L^{-1}J_k}$ vanishes, and $\ang{J_iL^{-1}J_j}$ is a multiple of $\delta_{ij}$. The
+tensor $\ang{A_{ij}L^{-1}A_{kl}}$ is a linear combination of the three products of two Kronecker deltas, and its symmetry and
+vanishing trace fix their ratios. Contraction with \eqref{op:coeff} gives \eqref{op:iso}. Both coefficients are
+positive by the gap. \qed
+\section{Estimates for the background and for the cloud}\label{app:bg}
+
+\subsection{The collision estimates and local existence}
+We prove \eqref{bg:gamma} and \eqref{bg:Y}. The space $H^s_x$ is an algebra, so we may argue with the norms in $x$ at fixed
+velocities. In a gain integral the factor that multiplies $f'g_*'$ is $B\sqrt{M_*}$. By the Cauchy--Schwarz inequality we split off
+$\int BM_*\le\lambda$. Reversing the collision, we bound the squared norm by the integral of the two squared
+spatial norms against $\pi|v-v_*|$. The loss term is immediate, and collision invariance gives
+$\mathcal Q\Gamma=\Gamma$. For the supremum bound we use $m(v)\le m(v')m(v_*')$ and
+$\int B\sqrt{M_*}\le C\lambda$. Approximation by functions with compact support in the velocity shows that the weighted
+quotient is continuous and vanishes at infinity. For $\mathcal K$ we use \eqref{op:kernel} at $b=1$, with the $L^2$ bound of its
+rows on a ball and the integral of its rows with the weight $(1+r)^4$ outside.
+
+Next we construct the solution on a time interval of length $\ell$. Duhamel's formula along the
+free flight $x-tv/\kap$, with the damping $\lambda/\kap^2$, reads
+\[
+ g(t)=e^{-\lambda t/\kap^2}g_0(\cdot-tv/\kap)+\int_0^te^{-\lambda(t-\tau)/\kap^2}
+ \Big[\frac{\mathcal Kg}{\kap^2}+\frac{\Gamma(g,g)}{\kap}\Big]\big(\tau,\cdot-(t-\tau)v/\kap\big)\,\dd\tau .
+\]
+A source $\kap^{-2}\lambda H$ costs at most $\sup_t\norm{H(t)}_Y$, since we can integrate the exponential at each velocity. The map
+takes continuous paths in $Y$ to continuous paths. To see this, truncate the velocity: the image of a compact time interval in $Y$ has uniformly small
+tails. The term with $\mathcal K/\kap^2$ has norm at most $C\ell/\kap^2$. For an initial norm at most $\varrho$, with $\varrho\ge1$,
+we therefore have a contraction on the ball of radius $2\varrho$ if $\kap\varrho$ is sufficiently small and
+$\ell\le c_1\kap^2$, uniformly in the starting time.
+
+These solutions satisfy the energy identities in $X$. In the frame that moves with the free flight we may differentiate in time, because the
+weight in $Y$ places the collision terms in $C_tX$. The spatial derivatives are treated in the same
+frame, or with a cutoff in the Fourier variable.
+
+\subsection{The error of the approximate solution}\label{app:error}
+We complete the proof of \eqref{bg:strong}. The weighted bounds on $E_0$ and $E_1$ hold because $L^{-1}$ of the polynomials $A$ and $J$, multiplied by
+$\sqrt M$, remains bounded after multiplication by any polynomial. Indeed, Lemma~\ref{op:lem} places them in $L^2(M^{1/2})$, and
+the $L^2$ bound on the rows of \eqref{op:kernel} at $b=1/2$, applied to $\lambda h=Kh+Lh$, shows that $M^{1/4}h$ is
+bounded and continuous.
+
+Let $r=g-g^{\rm app}$ as in Section~\ref{bg:sec}. At time zero $\norm r_Y+\norm r_X\le C\kap$.
+As long as $\norm r_X\le1$, the gap and \eqref{bg:gamma} give
+\[
+ \frac{\dd}{\dd t}\norm r_X^2+c_2\kap^{-2}\norm{\mathcal Qr}_{X_\lambda}^2
+ \le C\norm r_X^2+C\kap^2 .
+\]
+The part of $r$ in $\mathcal N$ is finite-dimensional in the velocity, so the nonlinear
+terms are at most
+\[
+ C\kap^{-1}\norm{\mathcal Q r}_{X_\lambda}
+ (\norm r_X+\norm{\mathcal Qr}_{X_\lambda}),
+\]
+and for small $\kap$ the left-hand side absorbs the second summand. The error $E_0$ is orthogonal to $\mathcal N$, so it is paired only with
+$\mathcal Qr$, and this gains the factor $\kap^2$. Gronwall's inequality yields $\sup_t\norm r_X=O(\kap)$.
+
+For the supremum norm, let $\Lambda=\sup_{t\le t_0}\norm{r(t)}_Y$. Duhamel's formula with the damping
+$\lambda/\kap^2$ and \eqref{bg:Y} give
+\[
+ \Lambda\le C\kap+\tfrac14\Lambda+C\kap(\Lambda+\Lambda^2).
+\]
+By continuity, $\Lambda=O(\kap)$ as long as $\Lambda\le1$, and hence $\Lambda$ never reaches $1$.
+
+\subsection{Gaussian weights and positivity}
+
+\begin{lemma}\label{app:gauss}
+Fix $\kap>0$ and $0<\alpha_{\min}<\alpha_{\max}<\frac14$, and let $\alpha(t)$ decrease linearly from $\alpha_{\max}$ to
+$\alpha_{\min}$ on a finite time interval.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item For initial data that are bounded by a multiple of $e^{-\alpha_{\max}|v|^2}$, equation \eqref{bg:bolt} has at most one solution whose value at time $t$ is bounded by a multiple of
+$e^{-\alpha(t)|v|^2}$, uniformly in $t$, and it has such a solution on a short time interval whose length depends only on the bound.
+\item If the initial data are nonnegative, then so is the solution.
+\item Smooth data with derivatives that satisfy such bounds give a classical solution, as long as the
+bound of the solution itself persists.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the supremum norm with the weight $e^{\alpha(t)|v|^2}$. By conservation of energy, a product in $\mathcal C$ at time $s$ is at most the product of the two
+norms times $Cm(v)e^{-\alpha(s)|v|^2}$. The exponent at a later time $t$ is smaller, and
+\[
+ \sup_v m(v)e^{-(\alpha(s)-\alpha(t))|v|^2}\le C\big(1+(t-s)^{-1/2}\big).
+\]
+Integration along the free flight over an interval of length $\ell$ thus costs at most $C_\kap(\ell+\sqrt\ell)$.
+This proves (a) by iteration on bounded balls.
+
+For (b) we choose another iteration. In the equation for the next iterate we take the gain term from the previous iterate and
+multiply the new iterate by the previous collision frequency in the loss term. Both are nonnegative, and integration
+with a nonnegative damping preserves the sign. By subtraction we get the same contraction bound on a short interval, with the same
+constant on the ball. The limit is the solution in (a).
+
+For (c), spatial derivatives follow from the product rule. For a derivative in $v$ we substitute $v_*=v-y$. The collision kernel then does not
+depend on $v$, and we differentiate the shifted arguments, including the free flight. We iterate in the norms with
+derivatives on short intervals and use the linear estimate for the highest derivatives on successive
+intervals. The length of these intervals depends only on the bound without derivatives, and the products of lower order are already
+bounded.
+\end{proof}
+
+For the solution of Section~\ref{bg:sec} we have $\sqrt M=(2\pi)^{-3/4}e^{-|v|^2/4}$, so it satisfies the bound in (a) for every exponent below
+$\frac14$. It is therefore the solution of Lemma~\ref{app:gauss}, and it is nonnegative and classical.
+
+\subsection{The finite cloud}\label{app:cloud}
+\emph{Units.}
+We use the notation of Section~\ref{vol:sec} and write $m_R=\int F_{\kap,R,0}\,\dd x\,\dd v$ and $l=(\kap/m_R)^{1/2}$.
+In the variables $y=lx$, $\tau=lt/\kap$ and with $\eps=ld$,
+\[
+ f(\tau,y,v)=(\kap l)^{-1} F_{\kap,R}(t,x,v)
+\]
+solves the Boltzmann equation of Section~\ref{kin:sec}, and at time zero its integral is
+$l^3(\kap l)^{-1}m_R=1$. Moreover
+\[
+ \mu=\eps^{-2}=\eta m_R,\qquad \mu f_0(y,v)\,\dd y=\eta F_{\kap,R,0}(x,v)\,\dd x ,
+\]
+and a particle moves in $(\tau,y)$ with velocity $v$. So the law \eqref{kin:law} is
+exactly \eqref{vol:law}. The hypotheses of Theorem~\ref{kin:main} hold because the initial support in space is bounded and the solution has
+Gaussian decay on this fixed interval, as we show next. Our field equals $\sqrt{m_R}$ times the field $\zeta^\eps$ on the
+rescaled tests, and this turns \cite[(2.23)]{O} into \eqref{vol:cov}. For example, the prefactor of the second integral before the factor $1/2$ is
+$m_R\,l^3(l/\kap)(\kap l)^{-2}=\kap^{-2}$.
+
+\emph{The cutoff.} The function $\rho_RF_\kap$ has the initial data of the finite cloud. Inserted
+in \eqref{bg:bolt} it leaves the error
+\[
+ \kap^{-1}(v\cdot\nabla\rho_R) F_\kap
+ +\kap^{-2}\rho_R(1-\rho_R)\mathcal C(F_\kap,F_\kap).
+\]
+We claim that this error tends to zero as $R\to\infty$, uniformly with the weight $e^{\alpha_{\max}|v|^2}$ for a fixed
+$0<\alpha_{\max}<1/4$. For the first term this is clear, since $|\nabla\rho_R|\le C/R$. In the second term
+$\mathcal C(M,M)=0$, so at least one factor is $F_\kap-M$. The functions $m^4g_\kap(t,\cdot,v)$ form a compact family in $H^s_x$, and
+$H^s_x$ embeds into $C_0(\R^3_x)$. Hence $g_\kap$ tends to zero uniformly as $|x|\to\infty$, while $1-\rho_R$ vanishes for $|x|\le R$. The spare
+exponent absorbs $m(v)$.
+
+By the estimates in the proof of Lemma~\ref{app:gauss} there is, for all large $R$, a nonnegative classical solution $F_{\kap,R}$ through $T$ with
+\[
+ \sup_{t,x,v} e^{\gamma|v|^2}|F_{\kap,R}-\rho_R F_\kap|\longrightarrow0,\qquad \gamma=\alpha_{\min}>0 .
+\]
+Indeed, on a sufficiently short interval the norm of the difference is at most its value at the start, plus the integrated error, plus
+half of itself, as long as it is at most one. A fixed finite number of such steps reaches $T$ if $R$ is
+large. The constants may depend on $\kap$. In particular the densities $F_{\kap,R}$ are bounded by $C_\kap e^{-\gamma|v|^2}$ and
+converge locally to $F_\kap$.
+
+\subsection{The volume limit of the covariance}\label{app:volume}
+We prove the convergence of \eqref{vol:cov} as $R\to\infty$ and the weak form of the limit equation. Let
+$G$ be $F_{\kap,R}$ or $F_\kap$. For $0<b_0<b_1<\gamma/2$ we use the norms
+$\sup_v e^{-b|v|^2}\|h(\cdot,v)\|_{L^2_x}$ with $b_0\le b\le b_1$. Free flight preserves each of them. By conservation of energy, Minkowski's
+inequality, and the Gaussian bound on $G$, the collision part of the generator costs $C_\kap(1+(b'-b)^{-1/2})$ from the exponent $b$ to a
+larger exponent $b'$. If we distribute the loss over $n$ collisions, the $n$-th term of the iterated
+free-flight formula is at most the initial norm times
+\[
+ \frac{(C_\kap T)^n}{n!}\big(1+\sqrt{n/(b_1-b_0)}\big)^n .
+\]
+The series therefore converges uniformly in $R$ and in the two times. At fixed velocity and time, each of its terms converges in $L^2_x$ as
+$R\to\infty$. This follows by induction: multiplication by $G_{r,*}$ converges strongly, and the same estimates dominate the
+integrals over velocity and time. Since $2b_1<\gamma$, dominated convergence shows that the integrands of both
+isonormal integrals in Section~\ref{vol:sec} converge in $L^2$. This gives convergence of the joint laws at finitely many times and uniform bounds of the
+variances.
+
+For a smooth test $h$ that does not depend on time, splitting off the last collision gives
+\[
+ \mathcal U_G(s,t)h-h=\int_s^t\mathcal U_G(s,r)\mathcal A_{G,r}h\,\dd r ,
+\]
+and hence, with a noise $W^G$ that has independent increments and bracket $C_{G,r}$,
+\begin{equation}\label{app:weak}
+ Z^G_t(h)-Z^G_s(h)=\int_s^tZ^G_r(\mathcal A_{G,r}h)\,\dd r+W^G_t(h)-W^G_s(h).
+\end{equation}
+The spare Gaussian exponent justifies the differentiation of the last free flight and the exchange of the time integral with the isonormal
+integrals.
+\section{Details for the backward equation}\label{app:adj}
+
+\subsection{Existence, uniqueness, and the energy identity}\label{app:solve}
+We complete the proof of Lemma~\ref{flu:energy}.
+
+\emph{The bounds \eqref{flu:Bg} and \eqref{flu:coer}.} The Cauchy--Schwarz inequality in the collision integral gives
+\[
+ |B_gh|^2\le\left(\int B\,\frac{M_*}{W_*}|g_*|^2\,\dd v_*\dd\omega\right)
+ \left(\int B W_*|\Delta Qh|^2\,\dd v_*\dd\omega\right).
+\]
+The first factor is at most $CG^2\lambda(v)$. Both $WW_*$ and the
+collision measure are invariant if we exchange the particles or reverse the collision, with
+a reversal of the normal where needed. Integration against $W/\lambda$ then gives the first
+bound. For the second we bound the extra factor $\lambda(v)$ by a constant times the sum of the two
+frequencies on either side of the collision, by conservation of energy.
+Spatial differentiation gives the same estimates by the product rule. The same symmetries for $\varpi\varpi_*$, together with
+$F_\kap\le C\varpi$, prove the bound on the bracket in \eqref{flu:variance}. The first inequality in \eqref{flu:coer} is the gap. For the second we truncate $K$ on both sides to a
+ball of velocities. Since $K$ is compact in the velocity, the remainder is arbitrarily
+small in operator norm on $H_\varpi$, and on the ball the two weights are comparable.
+
+\emph{A solution exists.} First let the terminal value be in $H_\varpi^1$ and the source in $L^2_s (V_\varpi')^1$. In the variable $\tau=t-s$
+we conjugate with the free translations $h(x,v)\mapsto h(x-\tau v/\kap,v)$. They preserve each weighted spatial Sobolev norm and
+remove $T_v/\kap$. What remains is a time-dependent bilinear form that is bounded from $V_\varpi^1$ to $(V_\varpi')^1$, and its
+dissipative part controls
+\[
+ c_\kap\|h\|_{V_\varpi^1}^2-C_\kap\|h\|_{H_\varpi^1}^2,\qquad c_\kap>0,
+\]
+because $K$ is bounded and because of \eqref{flu:Bg}, also applied to the differentiated terms. The standard energy method for
+such forms gives a solution in $L^2_s V_\varpi^1\cap C_s H_\varpi^1$ in this frame. In detail, we project onto the spans of the
+first vectors of a total sequence in $V_\varpi^1$ and test with the solution. This gives uniform energy bounds. Weak limits satisfy the
+equation first on the sequence and then by density, with a time derivative in $L^2_s(V_\varpi')^1$. A regularization in time yields a continuous path in
+$H_\varpi^1$ and the energy identity, and hence uniqueness.
+
+\emph{The energy calculation is allowed.} We undo the translation. The energy of the spatial derivatives with the weight $M$ satisfies its
+identity in its own moving frame. The projected equation for $q=Qh$ has the free transport and the two additional terms that we
+displayed in the proof of Lemma~\ref{flu:energy}, so the same argument justifies its energy with the weight $\varpi$. Smooth data are dense for the
+norms on the right-hand side of \eqref{flu:est}, as one sees by approximating the parts in $P$ and $Q$ separately. Therefore \eqref{flu:est}
+extends the solution to all data with a finite right-hand side. Conversely, any solution in these energy spaces satisfies the same identities, in the moving
+frames for $h$ and $\nabla_xh$ with the weight $M$ and for $q$ with the weight $\varpi$. So uniqueness holds there as well.
+
+\emph{It is the evolution of Section~\ref{vol:sec}.} Let the data be smooth with compact support. The series of
+Appendix~\ref{app:volume} also bounds one spatial derivative, by the product rule. To see this, we give each of $n$ collision factors an equal share of
+a fixed loss in the exponent between $0$ and some $b<1/8$. Each factor costs at most $C_{\kap,b}(1+\sqrt n)$ by conservation of energy, since $F_\kap$ and its
+derivative are bounded by $C\varpi$. The transport preserves the norm
+$\sup_v e^{-a|v|^2}\|h(\cdot,v)\|_{H^1_x}$ for every intermediate exponent $a$, and the ordered times give $T^n/n!$. The mild solution
+therefore lies in $L^2_sV_\varpi^1$, where uniqueness applies.
+
+\emph{The weak equation \eqref{flu:weak}.} We approximate $f=H$ and $f=\chi$ by smooth compactly supported tests in the norm
+$\|\lambda f\|_{H_\varpi^2}$. For fixed $\kap$ this controls the $\mathsf X$ norm of the
+drift, by \eqref{flu:Bg} and since $K$ is bounded.
+The stochastic term passes to the limit by the bound on the bracket and the
+others by \eqref{flu:variance}.
+
+\subsection{The correction for sound}\label{app:sound}
+We bound $p_{\rm ac}$. By definition $\rho_1$ and $\rho_2$ are the components of $\mathcal R$ along $\mathsf n$ and along gradients. The term $\partial_sh_0$ does not
+contribute, because $\partial_sw$ is divergence-free and $e$ is orthogonal to $\mathsf n$. Two terms remain.
+
+The first is $PT_v\chi$. It is a sum of first derivatives in $x$ of moments of $\chi$. The solution $p_{\rm ac}$ applies one inverse derivative to it, so
+the result is an operator of order zero applied to these moments and is bounded in every $H^j_x$ by \eqref{flu:smooth}.
+
+The second is $PB_{\varpi a}\chi$. By \eqref{flu:flux} its coefficients are sums of products of two functions in $L^2_x$, namely a component of
+$(u,\theta)$ and a derivative of $(w,\phi)$. Their Fourier transforms are bounded. In dimension three $|\xi|^{-1}$ is square integrable near zero, and
+this controls the low frequencies. At high frequencies the inverse gains one derivative.
+
+A time derivative of such a product is again a sum of products of two functions in $L^2_x$. The same argument therefore bounds
+$\partial_sp_{\rm ac}$, and with \eqref{flu:smooth} we obtain the estimate stated in Section~\ref{flu:section}.
+
+\subsection{Increments, square roots, and the sum over Hermite functions}\label{app:roots}\label{app:times}
+\emph{Increments.} With the notation of Section~\ref{flu:section}, let $\ell=t-s$. If $\ell\le\kap^2$, we take $f=H$. Its noise vanishes, and its drift is $T_v H/\kap$, so
+\[
+ \|Z^\kap_t(H)-Z^\kap_s(H)\|_{L^2(\Omega)}
+ \le C_T N\ell/\kap\le C_T N\sqrt\ell .
+\]
+If $\ell\ge\kap^2$, we take $f=H+\kap\chi$. Its drift
+$(T_v+B_{g_\kap})\chi$ has $\mathsf X$ norm at most $CN$, since
+$\|\lambda\chi\|_{H_\varpi^2}\le CN$, and its bracket is at most $CN^2$ per unit of time.
+We remove the corrections at the two ends at the cost of $C_T\kap N$ in root mean square.
+On these intervals the increment is therefore at most
+$C_T N(\ell+\sqrt\ell+\kap)\le C_T' N\sqrt\ell$, the same bound as before.
+
+\emph{Square roots.} We compare the integrands in the proof of the upper bound. If we replace $h^\kap(0)$
+by $h_0(0)$ and $Qh^\kap/\kap$ by $\chi$, this costs $C_T\kap N_5$ by \eqref{flu:strong}. For the square roots let
+$\varsigma=|\sqrt{F_\kap}-\sqrt M|$. By \eqref{bg:strong},
+\[
+ \varsigma\,(\sqrt{F_\kap}+\sqrt M)=|F_\kap-M|
+   \le \kap M|a|+C_T\kap^2\sqrt M .
+\]
+Where the first term on the right is larger, we divide by $\sqrt M$ and obtain $\varsigma\le 2\kap\sqrt M |a|
+\le C_T\kap M^{1/4}$, since $a$ is a polynomial in $v$. Elsewhere $\varsigma^2\le 2C_T\kap^2\sqrt M$, which gives the same bound.
+We never divide by $F_\kap$, which may be small. Now expand the difference of the products and use $\sqrt{F_\kap}\le C_T M^{1/4}$. We get
+\[
+ |\sqrt{F_\kap F_{\kap,*}}-\sqrt{MM_*}|
+   \le C_T\kap (MM_*)^{1/4}.
+\]
+The square of the right-hand side has the weight $\varpi\varpi_*$. The symmetry of collisions in this weight and \eqref{flu:smooth} therefore give
+\eqref{flu:point}.
+
+\emph{The supremum over time.} For a fixed pair of tests the increments of $Y^\kap$ and of $Y$ are at most
+$C_TN_5|t-s|^{1/2}$ in root mean square; for $Y$ this follows from the kinetic bound and \eqref{flu:point}. On the dyadic grid of level
+$n=\lceil 2\log_2(1/\kap)\rceil$, with spacing about $\kap^2$, we use \eqref{flu:point}. The largest of $m_0$ centered Gaussian variables with
+standard deviations at most $\sigma$ has $L^2(\Omega)$ norm at most $C\sigma\sqrt{\log(2m_0)}$. The maximum over the grid is thus at most
+$C_TN_5\kap\sqrt{n+1}$. Between the grid points we sum the maxima of the increments over all finer levels, which gives
+\[
+ C_T N_5\sum_{k>n}2^{-k/2}\sqrt{k+1}
+ \le C_T' N_5\kap\sqrt{n+1}.
+\]
+Both contributions are of order $\kap\sqrt{\log(1/\kap)}$.
+
+\emph{Hermite functions.} We apply the estimates for a fixed test to each component on $\psi_j$. The recurrence for derivatives of Hermite functions gives
+$N_5\le C(1+|j|)^{5/2}$. For each of the two processes separately, the dyadic estimate from level zero together with the variance bound at time zero shows that the supremum of
+the coefficient has mean square at most $C_T(1+|j|)^5$. Since
+\[
+ \sum_{j\in\mathbb N_0^3}(1+|j|)^{-10}(1+|j|)^5<\infty ,
+\]
+the series of coordinates of each process converges in $L^2(\Omega,C([0,T],\mathcal H_{-10}))$. The resulting distributions agree on Schwartz tests with the prescribed
+fields, because the Hermite expansion converges in $H^5_x$ and because of the variance bounds. If we square the estimates of the difference and sum them with
+the weights in \eqref{flu:norm}, we obtain the upper bound in \eqref{flu:rate}. \qed
+
+\subsection{Proofs for Section~\ref{bulk:sec}}\label{app:bulk}
+\emph{Increments in Theorem~\ref{bulk:main}.} On a compact observation interval we write the two integrals in \eqref{bulk:response} in the original
+time $s=t-r$. The additional piece of length $h$ costs at most $C h\|\phi\|_2$ in root mean square.
+On the common piece the change of the heat kernel costs at most a constant, independent of the shift $t_0$ and of $R_0$, times
+\[
+ h\int_0^\infty\|\Delta_x e^{Dr\Delta_x}\phi\|_2\,\dd r<\infty .
+\]
+The integrand is $O((1+r)^{-7/4})$ for every Schwartz test. The equilibrium fields have continuous paths on each test. All fields are Gaussian, so these bounds also control the fourth moments of the increments, and tightness follows.
+
+\emph{Proof of Corollary~\ref{bulk:growth}.} We rescale time by $A_0$ and space by $\sqrt{A_0}$. The integral over time contributes the factor $A_0$ and the spatial white noise the factor
+$A_0^{-3/4}$. The rescaled excess therefore has the law of \eqref{bulk:response} with the constant gradient $g$ and with
+$\phi$ replaced by $\phi_A(x)=A_0^{3/2}\phi(\sqrt{A_0}x)$, which concentrates at the origin.
+For each $r>0$ we have $p_{Dr}*\phi_A\to p_{Dr}\int\phi$ in $L^2$, and
+the norms are bounded by $C r^{-3/4}\|\phi\|_1$, which is integrable at zero. This gives convergence at fixed times.
+
+For the increments over a time $h$, the contribution of ages $r\le h$ is $O(h^{1/4})$ in root mean square,
+and by the bound for the differentiated heat kernel the older contributions are at most
+\[
+ C h\int_h^\infty r^{-7/4}\,\dd r=O(h^{1/4}).
+\]
+The rescaled equilibrium part vanishes at each time in mean square, and its increments are
+at most $C_\phi A_0^{-1/4}\min(1,\sqrt{A_0 h})\le C_\phi h^{1/4}$.
+Eighth moments of Gaussian variables give tightness of the paths. The constant $C_g$ is the variance of the displayed
+integral at time one without the factor $\int\phi$. It is strictly positive
+by \eqref{bulk:transient}, since $P_kg\ne0$ off the line parallel to $g$, and it is finite by the
+integrable heat bound. This proves the asymptotic law. Since the variables are Gaussian and their variances grow, the laws at late times are not tight
+for tests with nonzero integral. \qed
+\begin{thebibliography}{99}
+\bibitem{Alex}
+R. K. Alexander.
+\emph{The infinite hard-sphere system}.
+Ph.D. thesis, University of California, Berkeley, 1975.
+\bibitem{BM}
+C. Baranger and C. Mouhot.
+Explicit spectral gap estimates for the linearized Boltzmann and Landau operators with hard potentials.
+\emph{Rev. Mat. Iberoam.} 21 (2005), 819--841.
+\href{https://doi.org/10.4171/rmi/436}{doi:10.4171/rmi/436}
+\bibitem{BLLS}
+H. van Beijeren, O. E. Lanford III, J. L. Lebowitz and H. Spohn.
+Equilibrium time correlation functions in the low-density limit.
+\emph{J. Stat. Phys.} 22 (1980), 237--257.
+\href{https://doi.org/10.1007/bf01008050}{doi:10.1007/bf01008050}
+\bibitem{BGSS}
+T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella.
+Statistical dynamics of a hard sphere gas: fluctuating Boltzmann equation and large deviations.
+\emph{Ann. of Math.} 198 (2023), 1047--1201.
+\href{https://arxiv.org/abs/2008.10403}{arXiv:2008.10403}
+\bibitem{BGSSlong}
+T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella.
+Long-time derivation at equilibrium of the fluctuating Boltzmann equation.
+\emph{Ann. Probab.} 52 (2024), 217--295.
+\href{https://arxiv.org/abs/2201.04514}{arXiv:2201.04514}
+\bibitem{BGSSfluid}
+T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella.
+Dynamics of dilute gases at equilibrium: from the atomistic description to fluctuating hydrodynamics.
+\emph{Ann. Henri Poincar\'e} 25 (2024), 213--234.
+\href{https://arxiv.org/abs/2210.11812}{arXiv:2210.11812}
+\bibitem{DEL}
+A. De Masi, R. Esposito and J. L. Lebowitz.
+Incompressible Navier--Stokes and Euler limits of the Boltzmann equation.
+\emph{Comm. Pure Appl. Math.} 42 (1989), 1189--1214.
+\href{https://doi.org/10.1002/cpa.3160420810}{doi:10.1002/cpa.3160420810}
+\bibitem{DHM}
+Y. Deng, Z. Hani and X. Ma.
+Long time derivation of the Boltzmann equation from hard sphere dynamics.
+\href{https://arxiv.org/abs/2408.07818v4}{arXiv:2408.07818v4}
+(reference \cite{O} uses \href{https://arxiv.org/abs/2408.07818v3}{version 3} for equation numbers).
+\bibitem{DHMfluid}
+Y. Deng, Z. Hani and X. Ma.
+Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory.
+\href{https://arxiv.org/abs/2503.01800}{arXiv:2503.01800}
+\bibitem{DKS}
+J. R. Dorfman, T. R. Kirkpatrick and J. V. Sengers.
+Why non-equilibrium is different.
+\href{https://arxiv.org/abs/1512.02679}{arXiv:1512.02679}
+\bibitem{GT}
+I. Gallagher and I. Tristani.
+On the convergence of smooth solutions from Boltzmann to Navier--Stokes.
+\emph{Ann. H. Lebesgue} 3 (2020), 561--614.
+\href{https://arxiv.org/abs/1903.02214}{arXiv:1903.02214}
+\bibitem{Guo}
+Y. Guo.
+Boltzmann diffusive limit beyond the Navier--Stokes approximation.
+\emph{Comm. Pure Appl. Math.} 59 (2006), 626--687.
+\href{https://doi.org/10.1002/cpa.20121}{doi:10.1002/cpa.20121}
+\bibitem{Hil}
+D. Hilbert.
+Mathematical problems.
+\emph{Bull. Amer. Math. Soc.} 8 (1902), 437--479.
+\href{https://doi.org/10.1090/s0002-9904-1902-00923-3}{doi:10.1090/s0002-9904-1902-00923-3}
+\bibitem{Kang}
+M. Kang.
+\emph{Functional hard-sphere fluctuations on a regular Boltzmann lifespan},
+October 2026, 19 pp.
+\href{https://doi.org/10.5281/zenodo.23429983}{doi:10.5281/zenodo.23429983}
+\bibitem{KCD}
+T. R. Kirkpatrick, E. G. D. Cohen and J. R. Dorfman.
+Light scattering by a fluid in a nonequilibrium steady state. II. Large gradients.
+\emph{Phys. Rev. A} 26 (1982), 995--1014.
+\href{https://doi.org/10.1103/physreva.26.995}{doi:10.1103/physreva.26.995}
+\bibitem{LL}
+L. D. Landau and E. M. Lifshitz.
+Hydrodynamic fluctuations.
+\emph{Sov. Phys. JETP} 5 (1957), 512.
+\bibitem{LGS}
+B. M. Law, R. W. Gammon and J. V. Sengers.
+Light-scattering observations of long-range correlations in a nonequilibrium liquid.
+\emph{Phys. Rev. Lett.} 60 (1988), 1554--1557.
+\href{https://doi.org/10.1103/physrevlett.60.1554}{doi:10.1103/physrevlett.60.1554}
+\bibitem{O}
+OpenAI. \emph{Hard-sphere fluctuations on the regular Boltzmann lifespan},
+version of September 23, 2026, 54 pp.
+Equation and theorem numbers refer to this version.
+\href{https://github.com/openai/math/tree/main/preprints/Hard-sphere-fluctuations-on-the-regular-Boltzmann-lifespan-September-23-2026}{github.com/openai/math}
+\bibitem{OS}
+J. M. Ortiz de Z\'arate and J. V. Sengers.
+Fluctuations in fluids in thermal nonequilibrium states below the convective Rayleigh--B\'enard instability.
+\emph{Phys. A} 300 (2001), 25--52.
+\href{https://arxiv.org/abs/cond-mat/0109250}{arXiv:cond-mat/0109250}
+\bibitem{RP}
+D. Ronis and I. Procaccia.
+Nonlinear resonant coupling between shear and heat fluctuations in fluids far from equilibrium.
+\emph{Phys. Rev. A} 26 (1982), 1812--1815.
+\href{https://doi.org/10.1103/physreva.26.1812}{doi:10.1103/physreva.26.1812}
+\bibitem{SGSL}
+P. N. Segr\`e, R. W. Gammon, J. V. Sengers and B. M. Law.
+Rayleigh scattering in a liquid far from thermal equilibrium.
+\emph{Phys. Rev. A} 45 (1992), 714--724.
+\href{https://doi.org/10.1103/physreva.45.714}{doi:10.1103/physreva.45.714}
+\bibitem{Spohn}
+H. Spohn.
+Fluctuations around the Boltzmann equation.
+\emph{J. Stat. Phys.} 26 (1981), 285--305.
+\href{https://doi.org/10.1007/bf01013172}{doi:10.1007/bf01013172}
+\bibitem{Takacs}
+C. J. Takacs, A. Vailati, R. Cerbino, S. Mazzoni, M. Giglio and D. S. Cannell.
+Thermal fluctuations in a layer of liquid CS$_2$ subjected to temperature gradients with and without the influence of gravity.
+\emph{Phys. Rev. Lett.} 106 (2011), 244502.
+\href{https://doi.org/10.1103/physrevlett.106.244502}{doi:10.1103/physrevlett.106.244502}
+\bibitem{Wu}
+Z. Wu.
+A program for fluctuating kinetic theory.
+\href{https://arxiv.org/abs/2610.08247}{arXiv:2610.08247}
+\end{thebibliography}
+
+\end{document}
