@@ -1,20 +1,24 @@
 # Newtonian Hard Spheres Generate Landau-Lifshitz Fluid Noise and Giant Temperature Fluctuations
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-23)  
+**Version:** `v5` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/MLOAL.KXDAX  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25580606  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25688829  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25439911  
 **Hexagon Math:** https://hexagonmath.org/2612.06257
 
 ## Abstract
 
-A gas of elastic hard spheres obeys Newton's laws and is random only at time zero. At equilibrium, its fluctuations are known to follow the fluctuating hydrodynamics of Landau and Lifshitz. We prove this for a gas with a slow flow and small temperature differences. In the limit of low density, as long as the Boltzmann equation has a regular solution, the phase-space fluctuations converge as random paths to a solution of the fluctuating Boltzmann equation. In successive limits of large volume and small Knudsen number, the fluctuations of the divergence-free momentum and of the temperature satisfy the Landau-Lifshitz equations around smooth solutions of the incompressible Navier-Stokes-Fourier equations. We also find the exact order of the error in the last limit. In a gas at rest with a temperature gradient, the temperature fluctuations become giant: for a wide temperature profile at late times, the excess of their spectrum over equilibrium grows like $|k|^{-4}$ at small wave vectors $k\ne0$, as predicted in 1982, and vanishes for $k$ along the gradient.
+A gas of elastic hard spheres obeys Newton's laws and is random only at time zero. At equilibrium, its fluctuations are known to follow the fluctuating hydrodynamics of Landau and Lifshitz. We prove this for a gas with a slow flow and small temperature differences. In the limit of low density, as long as the Boltzmann equation has a regular solution, the phase-space fluctuations converge as random paths to a solution of the fluctuating Boltzmann equation. In successive limits of large volume and small Knudsen number, the fluctuations of the divergence-free momentum and of the temperature satisfy the Landau-Lifshitz equations around smooth solutions of the incompressible Navier-Stokes-Fourier equations. We also find the exact order of the error in the last limit. In a gas at rest with a temperature gradient, the temperature fluctuations become giant: for a wide temperature profile at late times, the excess of their spectrum over equilibrium grows like |k|^{-4} at small wave vectors k != 0, as predicted in 1982, and vanishes for k along the gradient.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/main/lean
 
 ## Contents
 
-- `paper/hard_sphere_landau_lifshitz_fluctuations_v4.pdf`: the paper (v4, 34 pages).
-- `paper/hard_sphere_landau_lifshitz_fluctuations_v4.tex`: its LaTeX source.
+- `paper/hard_sphere_landau_lifshitz_fluctuations_v5.pdf`: the paper (v5, 34 pages).
+- `paper/hard_sphere_landau_lifshitz_fluctuations_v5.tex`: its LaTeX source.
 - `paper/fig1_giant_fluctuations.pdf, paper/fig2_time_shift.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.

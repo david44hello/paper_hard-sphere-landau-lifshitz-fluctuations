@@ -76,13 +76,15 @@ in 1982, and vanishes for $k$ along the gradient.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\fontsize{7.5}{8.6}\selectfont Public chronology (UTC; \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-12-20, 05:42 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25439912}{doi:10.5281/zenodo.25439912} (latest \href{https://doi.org/10.5281/zenodo.25439911}{25439911}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v1}{GitHub v1}
-\item \textbf{2026-12-20, 12:56 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25450961}{doi:10.5281/zenodo.25450961} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v2}{GitHub v2}
-\item \textbf{2026-12-22, 22:12 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25545057}{doi:10.5281/zenodo.25545057} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/MLOAL.KXDAX/mv3/}{mv3}
-\item \textbf{2026-12-23, 21:00 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25580606}{doi:10.5281/zenodo.25580606} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v4}{GitHub v4}
+\item \textbf{2026-12-20, 05:42 UTC} --- This paper, v1: \href{https://doi.org/10.5281/zenodo.25439912}{doi:10.5281/zenodo.25439912} (latest \href{https://doi.org/10.5281/zenodo.25439911}{25439911}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 12:56 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25450961}{doi:10.5281/zenodo.25450961} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v2}{GitHub v2}
+\item \textbf{2026-12-21, 13:10 UTC} --- H-Freax, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4676}{Physics Commons PC-2267}
+\item \textbf{2026-12-22, 22:12 UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25545057}{doi:10.5281/zenodo.25545057} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/MLOAL.KXDAX/mv3/}{mv3}
+\item \textbf{2026-12-23, 21:03 UTC} --- This paper, v4: \href{https://doi.org/10.5281/zenodo.25580606}{doi:10.5281/zenodo.25580606} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v4}{GitHub v4}
+\item \textbf{2026-12-27, 14:30 UTC} --- This paper, v5: \href{https://doi.org/10.5281/zenodo.25688829}{doi:10.5281/zenodo.25688829} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v5}{GitHub v5}
 \end{itemize}}
 
-\footnotetext[2]{\fontsize{7.5}{8.5}\selectfont\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/v3/lean} (6 registry theorems checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32; all 151 statements built and checked for axioms in Lean; Palomar entry for those 6 statements: \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000173&version=1} ). All 9 numbered results of Sections~2--7 (Theorems~2.1, 4.1, 6.1, and~7.1, Lemmas~2.2, 3.1, and~6.2, Proposition~5.1, and Corollary~7.2) are proved for the paper's own objects without assuming any step of this paper's proofs: 133 of 151 checked statements (including Lemma~3.1, Theorems~4.1, 6.1, and~7.1, Lemma~6.2, and Corollary~7.2) are proved without outside results under their stated hypotheses, and 18 take further inputs. Of those 18, 7 (including Lemma~2.2, Theorem~2.1, Proposition~5.1, and the particle-to-fluid chain) are proved from 13 cited results of \cite{Alex,DHM,O}, 8 of which suffice for Lemma~2.2, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms, with three in a form derived from the text as noted in the Lean README), while 11 are older forms that none of the 9 results assumes (3 take Lions' theorem, which the library proves, and 8 are statements about 4 abstract records, some of whose fields are steps of this paper). The limits are sequential (Section~7 is linked to the particle chain via matching covariances rather than one combined theorem), and equilibrium thermal variance is stated for Schwartz tests. Among the parts that are not formalized in Lean are Lemmas~A.1 and~C.1, the explicit lower bounds for $\nu$ and $D$ in Section~3, the remark after Proposition~5.1 on negative-Hermite paths in the volume limit, the closed form of $C_g$ and other dimensions in Section~7, and Conjecture~8.1.}
+\footnotetext[2]{\fontsize{7.5}{8.5}\selectfont\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_hard-sphere-landau-lifshitz-fluctuations/tree/main/lean}}
 \setcounter{footnote}{2}
 \section{Introduction}
 
@@ -279,6 +281,8 @@ and $\Delta h=h'+h_*'-h-h_*$ for the change of a function $h$ of the velocity in
 collision. The Laplacian in space is written $\Delta_x$ wherever both occur.
 Appendices~\ref{app:hist}--\ref{app:adj} contain the longer estimates.
 A reader who is mainly interested in the giant fluctuations can go from here to Section~\ref{bulk:sec}, which starts from the statement of Theorem~\ref{flu:main}.
+
+After the posting of the initial version, we learned that H-Freax later posted an independent solution on Physics Commons \cite{HFreax}, covering one part of our problem, for finitely many local measurements (see Footnote~1 for the public UTC chronology). From its first version, this paper covers far more in three dimensions: it treats the whole fluctuation field, derives the fluid noise equations with a sharp error rate, and establishes the giant temperature fluctuations. Specifically, in three dimensions Theorem~\ref{kin:main} gives Skorokhod $J_1$ convergence of the fluctuation field in a Hilbert space of distributions, jointly with the mass, momentum, and energy densities and with the field tested against finite collections of smooth functions of quadratic velocity growth, whereas \cite{HFreax} proves path-space convergence for finite collections of compactly supported smooth test functions on regular Boltzmann intervals. Building on Theorem~\ref{kin:main}, Sections~\ref{op:sec}--\ref{bulk:sec} construct the $O(\kap)$ hydrodynamic background, derive the Landau--Lifshitz limit~\eqref{int:LL} with its optimal $\kap\sqrt{\log(1/\kap)}$ coupling rate, and establish the giant temperature fluctuation spectrum~\eqref{int:spectrum} and variance growth; none of these results appear in~\cite{HFreax}. We work in three dimensions throughout, whereas \cite{HFreax} also treats finite collections of compactly supported smooth test functions in dimensions $d=2$ and $d=4$ with exact centering, and in all dimensions $d\ge 2$ for the restarted pasted dynamics.
 
 \needspace{8\baselineskip}
 \section{From hard spheres to the fluctuating Boltzmann equation}\label{kin:sec}
@@ -2195,6 +2199,11 @@ Y. Guo.
 Boltzmann diffusive limit beyond the Navier--Stokes approximation.
 \emph{Comm. Pure Appl. Math.} 59 (2006), 626--687.
 \href{https://doi.org/10.1002/cpa.20121}{doi:10.1002/cpa.20121}
+\bibitem{HFreax}
+H-Freax.
+\emph{Functional central limit theorem for long-time nonequilibrium hard-sphere fluctuations in dimensions $d\in\{2,3,4\}$ (and pasted dynamics for all $d\ge 2$)},
+Physics Commons solution PC-2267, December 21, 2026.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4676}{github.com/OpenRSI-Foundation/physics-commons/issues/4676}
 \bibitem{Hil}
 D. Hilbert.
 Mathematical problems.
